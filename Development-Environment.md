@@ -1,1 +1,1 @@
-TODO
+TODO: easy steps on how to setup the development environment and perform basic development tasks.
