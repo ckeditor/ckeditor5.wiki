@@ -1,0 +1,317 @@
+# Development Workflow
+
+CKEditor [development environment](./Development-Environment) consists of multiple NPM packages, usually kept in their own Git repositories. Enforced modularity provides a good ground for creating decoupled and extensible software, however, it requires additional tools to maintain the code.
+
+There are three main workflows:
+
+1. Simple integration – building CKEditor bundle out of existing packages.
+2. Advanced integration – creating a single or a couple CKEditor packages.
+3. Core development – developing multiple core packages at the same time.
+
+The first scenario is explain in the [Development Environment](./Development-Environment) guide.
+
+The other two requires additional tools to simplify the job, because handling multiple NPM packages at the same time is cumbersome. This guide explains:
+
+1. How to [clone the CKEditor 5 repository](#cloning-ckeditor-5-repository).
+2. What's the [package development mode](#package-development-mode).
+3. How to install a [package in the development mode](#installing-a-single-package-in-the-development-mode).
+4. How to switch the [whole repository to the development mode](#using-all-ckeditor-5-packages-in-the-development-mode).
+5. How to [create a new package](#creating-a-new-package).
+
+## Cloning CKEditor 5 Repository
+
+To start developing CKEditor 5 packages, first step is to clone CKEditor 5 GitHub repository. It can be done by calling:
+
+```
+git clone git@github.com:cksource/ckeditor5.git
+```
+
+Next, install all project dependencies:
+
+```
+npm install
+```
+
+At this point all packages are installed inside `node_modules` directory and can be used for building CKEditor 5. Recommended approach is to store the main CKEditor 5 repository under separate directory. It will be later referred as the `workspace` directory:
+
+```
++---workspace
+    +---ckeditor5
+        +---node_modules
+            +---ckeditor5-core
+            +---ckeditor5-toolbar
+```
+
+## Package Development Mode
+
+Putting package in the development mode means that:
+
+* it is present in `package.json` as a dependency,
+* its repository is cloned into the `workspace` directory and
+* it is linked (using a symbolic link) to `node_modules` inside CKEditor 5.
+
+For instance:
+
+```
++---workspace
+    +---ckeditor5
+    |   +---node_modules
+    |       +---ckeditor5-core     ---symlink-->  ../../ckeditor5-core
+    |       +---ckeditor5-toolbar  ---symlink-->  ../../ckeditor5-toolbar
+    |
+    +---ckeditor5-core
+    +---ckeditor5-toolbar
+```
+
+In this example both `ckeditor5-core` and `ckeditor5-toolbar` are in the development mode. New commits can be made inside their corresponding repositories and at the same time these packages can be used in CKEditor 5 build process.
+
+### Note (Workarounding NPM's Limitations)
+
+There is a problem with this approach: each package in development mode has its own `node_modules` directory with own copy of all dependencies (after running `npm install` there). Some packages will use same dependencies, so ideally these dependencies should be stored once. Example below shows a setting with one shared package:
+
+```
++---workspace
+    +---ckeditor5
+    |   +---node_modules
+    |       +---ckeditor5-a  ---symlink-->  ../../ckeditor5-a
+    |       +---ckeditor5-b  ---symlink-->  ../../ckeditor5-b
+    |       +---ckeditor5-c
+    |
+    +---ckeditor5-a
+    |   +---node_modules
+    |       +---ckeditor5-c
+    |
+    +---ckeditor5-b
+        +---node_modules
+            +--ckeditor5-c
+```
+
+In this situation `ckeditor5-c` is shared between `ckeditor5-a` and `ckeditor5-b` and is also used in CKEditor 5 repository.
+
+Our first approach was to use `npm dedupe` command, but it [fails on symlinked directories](https://github.com/npm/npm/issues/7742). Other than that, packages in development mode need their own `devDependencies` for testing and using JSHint/JSCS. We decided (after trying several approaches [#36](https://github.com/ckeditor/ckeditor5/issues/36), [#43](https://github.com/ckeditor/ckeditor5/issues/43)) that packages in development mode will be treated as autonomous repositories and we will not depend on `npm dedupe`. Dealing with duplicated dependencies is a task for CKEditor 5 builder. You can read more about the builder in the [Development Environment](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment) guide.
+
+## Developing Packages
+
+### Installing a Single Package in the Development Mode
+
+Initial state is described in [Initializing CKEditor 5 Repository](#initializing-ckeditor-5-repository). To use a development version of a chosen package use the `gulp install` task provided in the CKEditor 5 repository. For example, let's use [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core/) package in the development mode:
+
+```
+gulp install --package ckeditor/ckeditor5-core
+```
+
+After the task is executed, `ckeditor5-core` package will be cloned inside the workspace directory and linked to CKEditor 5 `node_modules`:
+
+```
++---workspace
+    +---ckeditor5
+    |   +---node_modules
+    |       +---ckeditor5-core  ---symlink-->  ../../ckeditor5-core
+    |       +--- (...)
+    |
+    +---ckeditor5-core
+```
+
+Package is now ready for further development and will be used by the CKEditor 5 builder.
+
+**Note:** The installed package becomes CKEditor 5 repository's dependency so it is added to the `dependencies` section in the `package.json` file. You can commit this change and push it to your fork of the `ckeditor5` repository. This way you will store the configuration of your CKEditor 5 workspace.
+
+### Using All CKEditor 5 Packages in the Development Mode
+
+If there is a need to put all CKEditor 5 packages in the development mode, it can be done by using the `gulp init` task. This task takes all dependencies listed in `package.json` which starts with `ckeditor5-` prefix and puts them in the development mode.
+
+### Creating a New Package
+
+This task simplifies the process of creating a new CKEditor 5 package.
+
+```
+gulp create-package
+```
+
+Task will ask for the package name, initial version and GitHub URL. It will initialize package repository and put it in the development mode.
+
+### Tasks Operating On All Packages In The Development Mode
+
+These tasks operate on all packages that are currently in the development mode. This means they will be executed on packages that are present as dependencies inside `package.json` file in the main CKEditor 5 repository.
+
+#### Git Status
+
+To get short Git status from all repositories:
+
+```
+gulp status
+```
+
+Sample output for two packages in development mode:
+
+```
+ckeditor5-core
+## master...origin/master
+ckeditor5-plugin-devtest
+## master...origin/master
+```
+
+#### Updating Packages
+
+To update Git repositories of packages in development mode:
+
+```
+gulp update
+```
+
+This task will checkout packages to desired branches and call `git pull` to download changes from remote repositories. Additionally this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
+
+```
+gulp update --npm-update
+```
+
+# List of Development Tasks
+
+## gulp install --package \< path|GitHub URL|name \>
+
+### Task Description
+
+Installs selected dependency in development mode. Dependency will be cloned into `workspace` directory (if it is not already), linked (using symlink) to `node_modules` and added to `package.json` inside CKEditor5 main repository.
+
+### Examples
+
+* when providing local path to repository on disk:
+
+```
+gulp install --package /home/user/workspace/ckeditor5-core
+```
+
+* when providing GitHub URL - it can be either short or full URL, also with branch information:
+
+```
+gulp install --package ckeditor/ckeditor5-core
+gulp install --package https://github.com/ckeditor/ckeditor5-core.git
+gulp install --package git@github.com:ckeditor/ckeditor5-core.git
+gulp install --package ckeditor/ckeditor5-core#branch-name
+```
+
+* when providing package name used in NPM. In this situation the task will try to reach NPM to obtain GitHub URL from package information and clone it to `workspace` directory:
+
+```
+gulp install --package ckeditor5-core
+```
+
+### Task Steps
+
+1. Uses either local path, GitHub URL or NPM name to recognize dependency.
+1. If dependency directory does not exists - clones dependency repository into `workspace`.
+1. If branch information is provided - checkout repository to desired branch.
+1. Runs `npm install` inside newly created repository to install all dependencies there.
+1. Links repository to `node_modules` inside CKEditor5 repository.
+1. Adds dependency to `package.json` file inside CKEditor5 repository.
+
+## gulp init
+
+### Task Description
+
+Installs all CKEditor 5 dependencies in the development mode. All dependencies from `ckeditor5/package.json` that starts with `ckeditor5-` prefix will be installed using the `gulp install` task.
+
+### Examples
+
+```
+gulp init
+```
+
+### Task Steps
+
+1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
+1. Executes `install` task with each dependency found.
+
+## gulp update [--npm-update]
+
+### Task Description
+
+Updates all dependencies that are currently in development mode. Checks them out to branch provided in `ckeditor5/package.json` and pulls changes from the remote repository. Optionally it can run `npm update` inside each dependency and main CKEditor 5 repository.
+
+### Examples
+
+* run without `npm update`
+
+```
+gulp update
+```
+
+* run with `npm update`
+
+```
+gulp update --npm-update
+```
+
+### Task Steps
+
+1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
+1. For each dependency that is currently in development mode:
+    1. Checks out repository to branch provided in `ckeditor5/package.json` (to `master` if no branch is provided)
+    1. Pulls changes from remote.
+    1. Runs `npm update` if `--npm-update` option was provided.
+1. Runs `npm update` inside CKEditor 5 repository if `--npm-update` option was provided.
+
+## gulp status
+
+### Task Description
+
+Prints repository information using `git status --porcelain -sb` command for all dependencies in development mode.
+
+### Examples
+
+```
+gulp status
+```
+
+### Task Steps
+
+1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
+1. Executes `git status --porcelain -sb` for each dependency that is currently in development mode.
+
+## gulp create-package
+
+### Task Description
+
+Creates a new package using provided information and installs it in the development mode.
+
+### Example
+
+```
+gulp create-package
+```
+
+### Task Steps
+
+1. Gathers information that will be included in the new package's `package.json`:
+    1. Asks for package name.
+    1. Asks for initial package version.
+    1. Asks for GitHub URL.
+1. Initializes Git repository in `workspace` directory by executing `git init` command.
+1. Copies template files from `ckeditor5/dev/tasks/templates`, and other files needed for development:
+    1. Default editor configuration: `.editorconfig`
+    1. JSHint configuration files: `.jshintrc`, `tests/.jshintrc`, `dev/.jshintrc`
+    1. JSCS configuration: `.jscsrc`
+    1. Git attributes file: `.gitattributes`
+    1. JSHint and JSCS gulp tasks: `dev/tasks/lint`
+1. Updates package's `package.json` file.
+1. Adds package to `ckeditor5/package.json`.
+1. Commits changes in package's repository.
+1. Links package directory to `ckeditor5/node_modules`.
+1. Runs `npm install` inside package's directory.
+
+## gulp relink
+
+### Task Description
+
+Recreates symbolic links for packages in development mode.
+
+### Examples
+
+```
+gulp relink
+```
+
+### Task Steps
+
+1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
+1. Creates symbolic link in `ckeditor5/node_modules` for each dependency that is currently in the development mode (was cloned in the `workspace` directory).
