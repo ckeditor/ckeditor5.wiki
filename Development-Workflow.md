@@ -8,7 +8,7 @@ There are three main workflows:
 2. Advanced integration – creating a single or a couple CKEditor packages.
 3. Core development – developing multiple core packages at the same time.
 
-The first scenario is explain in the [Development Environment](./Development-Environment) guide.
+The first scenario is explained in the [Development Environment](./Development-Environment) guide.
 
 The other two requires additional tools to simplify the job, because handling multiple NPM packages at the same time is cumbersome. This guide explains:
 
