@@ -21,7 +21,7 @@ The other two requires additional tools to simplify the job, because handling mu
 
 There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during the development:
 
-1. [`gulp install --package \<path|GitHub URL|name\>`](#gulp-install---package--pathgithub-urlname-)
+1. [`gulp install --package <path|GitHub URL|name>`](#gulp-install---package--pathgithub-urlname-)
 2. [`gulp init`](#gulp-init)
 3. [`gulp update [--npm-update]`](#gulp-update---npm-update)
 4. [`gulp status`](#gulp-status)
