@@ -17,6 +17,16 @@ The other two requires additional tools to simplify the job, because handling mu
 3. How to install a [package in the development mode](#installing-a-single-package-in-the-development-mode).
 4. How to switch the [whole repository to the development mode](#using-all-ckeditor-5-packages-in-the-development-mode).
 5. How to [create a new package](#creating-a-new-package).
+6. How to [pull changes to all packages and update their dependencies](#updating-packages).
+
+There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during the development:
+
+1. [`gulp install --package \<path|GitHub URL|name\>`](#gulp-install---package--pathgithub-urlname-)
+2. [`gulp init`](#gulp-init)
+3. [`gulp update [--npm-update]`](#gulp-update---npm-update)
+4. [`gulp status`](#gulp-status)
+5. [`gulp create-package`](#gulp-create-package)
+6. [`gulp relink`](#gulp-relink)
 
 ## Cloning CKEditor 5 Repository
 
@@ -94,7 +104,7 @@ Our first approach was to use `npm dedupe` command, but it [fails on symlinked d
 
 ### Installing a Single Package in the Development Mode
 
-Initial state is described in [Initializing CKEditor 5 Repository](#initializing-ckeditor-5-repository). To use a development version of a chosen package use the `gulp install` task provided in the CKEditor 5 repository. For example, let's use [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core/) package in the development mode:
+Initial state is described in [Cloning CKEditor 5 Repository](#cloning-ckeditor-5-repository). To use a development version of a chosen package use the `gulp install` task provided in the CKEditor 5 repository. For example, let's use [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core/) package in the development mode:
 
 ```
 gulp install --package ckeditor/ckeditor5-core
@@ -167,7 +177,7 @@ gulp update --npm-update
 
 # List of Development Tasks
 
-## gulp install --package \< path|GitHub URL|name \>
+## gulp install --package \<path|GitHub URL|name\>
 
 ### Task Description
 
