@@ -1,3 +1,14 @@
+## February 1, 2016
+
+During the last two weeks we have been able to close two major tasks and couple of less significant ones. First of all, the Tree View landed on master branch closing the lower part of [this lovely diagram](http://c.cksource.com/a/1/img/blog/CKEditor5ArchitectureSlides(1).png). 
+
+We have also finished porting all our code to ES6 modules, which allowed us to clear the code base and to move to more productive tasks.
+
+Other than that:
+
+* We started [discussing UX related aspects](https://github.com/ckeditor/ckeditor5-design/issues?q=is%3Aissue+is%3Aopen+label%3AUX). Feel free to contribute.
+* We begun updating the documentation (e.g. [CKEditor 5 Development Workflow](https://github.com/ckeditor/ckeditor5/wiki/Development-Workflow), [CKEditor 5 Architecture Overview](https://github.com/ckeditor/ckeditor5-design/wiki/Architecture-Overview)). Recent refactoring effort brought us some important changes, so we want to make sure that the documentation is updated as soon as possible.
+
 ## January 18, 2016
 
 We have been working on architecture documentation regarding the data model and the UI library. We plan to publish two articles on [GitHub](https://github.com/ckeditor/ckeditor5-core) regarding these significant topics as soon as possible.  
