@@ -1,3 +1,11 @@
+## December 7, 2015
+
+During the last two weeks we were able to close most of the topics which we have mentioned in the previous biweekly.
+
+We have finished working on the MVC architecture and part of it (module bindings) is already available in the master branch. The other part awaits the second review. We are now working on mockups of the new UI as well as the infrastructure, in which we need to implement a selection system. Our transformations and deltas API passed the review, so we are now into tree data model's change event. 
+
+We are also working on CKEditor 5 Dev Tools, which will become a big step forward in the way we will maintain and develop CKEditor 5 in the future.
+
 ## November 23, 2015
 
 We are currently battling on two major fronts - the basic application infrastructure and the data model.
