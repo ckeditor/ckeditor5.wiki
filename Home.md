@@ -11,3 +11,7 @@ Basic setup of the development environment to start building and runnning tests.
 ### [Development Workflow](./Development-Workflow)
 
 In-deep information about various development tasks usually performed by the core development team in the daily workflow.
+
+### [CKEditor 5 Design](https://github.com/ckeditor/ckeditor5-design) (External)
+
+The website where main design decisions around CKEditor 5 take place.
