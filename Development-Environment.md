@@ -97,7 +97,7 @@ gulp build --watch
 In order to run tests you need to start the test server:
 
 ```
-bender server run -H 0.0.0.0
+bender server run
 ```
 
 Now, go to the browser (currently only Chrome passes the tests due to the [ES6+ features which we do not transpile](https://github.com/ckeditor/ckeditor5-design/wiki/Coding)), open: `http://127.0.0.1:1030` and click the "play" button.
