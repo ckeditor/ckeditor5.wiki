@@ -1,3 +1,17 @@
+## February 16, 2016
+
+Two weeks ago we closed the Tree View implementation (which is the lower part of the diagram below) along with the Tree Data model and Batches.
+
+[![CKEditor 5 Architecture Slide](http://c.cksource.com/a/1/img/blog/CKEditor5ArchitectureSlides(1).png)](http://c.cksource.com/a/1/img/blog/CKEditor5ArchitectureSlides(1).png "CKEditor 5 Architecture Slide")
+
+We also finished working on other pieces of the puzzle, namely the Position Mapper and some basic data processors. We started working on the [Converters](https://github.com/ckeditor/ckeditor5-design/issues/125 "CKEditor 5 Converters Issue") and prototyping [first features](https://github.com/ckeditor/ckeditor5-design/issues/129 "CKEditor 5 First Features Issue"), which also triggered discussions about [commands](https://github.com/ckeditor/ckeditor5-design/issues/124 "CKEditor 5 Commands Issue") and [schema](https://github.com/ckeditor/ckeditor5-design/issues/126 "CKEditor 5 Schema Issue"). This means that in a couple of weeks the puzzle will be complete and first features will start to appear.
+
+However, for the features to be usable we also need the UI. Therefore, we started working on the [first creators and editables](https://github.com/ckeditor/ckeditor5-core/issues/52 "CKEditor 5 First Creators and Editables Issue"), the [toolbar](https://github.com/ckeditor/ckeditor5-core/issues/209 "CKEditor 5 Toolbar Issue") and the UI library in general. We also made some improvements to the MVC framework along the road.
+
+Other than that, we finished updating the [design wiki](https://github.com/ckeditor/ckeditor5-design/wiki "CKEditor 5 Design Wiki") (see e.g. the rewritten [Modularity](https://github.com/ckeditor/ckeditor5-design/wiki/Modularity "CKEditor 5 Moldularity") and [Plugins](https://github.com/ckeditor/ckeditor5-design/wiki/Plugins "CKEditor 5 Plugins") pages and the new [Packages](https://github.com/ckeditor/ckeditor5-design/wiki/Packages "CKEditor 5 Packages") page) and made some effort to make the code [compatible with Node.js environment](https://github.com/ckeditor/ckeditor5-design/issues/87 "CKEditor 5 Compatibility with Node.js").
+
+**We are openly discussing our design choices and we [invite you to contribute](https://medium.com/content-uneditable/designing-software-in-the-open-799cdf6e964f#.ipddzgw01 "Designing Software in the Open on Medium")!** Many topics were already linked in this post and the two missing ones are the [API for processing pipelines](https://github.com/ckeditor/ckeditor5-core/issues/200 "CKEditor 5 API for processing pipelines Issue") and the [state of inline style commands](https://github.com/ckeditor/editor-recommendations/issues/32 "CKEditor 5 State of inline style commands Issue") in the [Editor Recommendations](http://ckeditor.github.io/editor-recommendations/ "Editor Recommendations Project on GitHub") project. If you want to find out more about the Editor Recommendations project, which aims at standardizing features available across rich text editors, make sure that you [read the latest article on our Medium publication](https://medium.com/content-uneditable/the-editor-recommendations-project-6aacd0b1c4f4#.9l62n3udd "Editor Recommendations Project on Medium").
+
 ## February 1, 2016
 
 During the last two weeks we have been able to close two major tasks and couple of less significant ones. First of all, the Tree View landed on master branch closing the lower part of [this lovely diagram](http://c.cksource.com/a/1/img/blog/CKEditor5ArchitectureSlides(1).png). 
