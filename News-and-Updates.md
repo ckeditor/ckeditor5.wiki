@@ -1,3 +1,13 @@
+## March 1, 2016
+
+We're continuing our work on the topics that we've started two weeks ago.
+
+*   The [features concept](https://github.com/ckeditor/ckeditor5-design/issues/129 "Features Concept on GitHub") has been moved forward. [Commands](https://github.com/ckeditor/ckeditor5-design/issues/124 "CKEditor 5 Commands on GitHub") are defined, a first implementation of the [schema](https://github.com/ckeditor/ckeditor5-design/issues/126 "CKEditor 5 Schema on GitHub") was proposed and we got some first, very basic [UI compoments](https://github.com/ckeditor/ckeditor5-core/issues/209 "CKEditor 5 UI Components on GitHub").
+*   The converterts (from [tree model to tree view](https://github.com/ckeditor/ckeditor5-core/issues/179 "CKEditor 5 Tree Model to View on GitHub") and [back](https://github.com/ckeditor/ckeditor5-core/issues/180 "CKEditor 5 Tree Model to View on GitHub")) are the biggest and most demanding mechanisms that we currently work on. Their flexibility (or lack thereof) will strongly affect the degree of data model detachement from the "view".
+*   We also worked on [allowing running the editor's test suite natively](https://github.com/ckeditor/ckeditor5/issues/84 "Running CKEditor 5 Test Suite Natively on GitHub") (without PhantomJS) in Node.js. Running a headless editor in Node.js will allow creating [server-side solutions](https://github.com/ckeditor/ckeditor5-design/issues/87 "CKEditor 5 Server-Side Solutions on GitHub") using the same API which is crucial for collaborative editing and similar features.
+
+If you haven't yet joined the discussions around [UX, UI and themes](https://github.com/ckeditor/ckeditor5-design/issues/created_by/oleq "CKEditor 5 UX, UI and Themes Discussion on GitHub") feel free to do so! We'll be grateful for your feedback.
+
 ## February 16, 2016
 
 Two weeks ago we closed the Tree View implementation (which is the lower part of the diagram below) along with the Tree Data model and Batches.
