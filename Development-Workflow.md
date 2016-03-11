@@ -292,6 +292,7 @@ gulp create-package
 
 1. Gathers information that will be included in the new package's `package.json`:
     1. Asks for package name.
+    1. Asks for application full name. 
     1. Asks for initial package version.
     1. Asks for GitHub URL.
 1. Initializes Git repository in `workspace` directory by executing `git init` command.
