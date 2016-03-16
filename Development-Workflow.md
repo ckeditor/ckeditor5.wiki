@@ -167,7 +167,8 @@ To update Git repositories of packages in development mode:
 gulp update
 ```
 
-This task will checkout packages to desired branches and call `git pull` to download changes from remote repositories. Additionally this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
+This task will update workspace to configuration stored in `package.json` in main CKEditor 5 repository. It operates on each package with `ckeditor5-` prefix. If package is already in the workspace, it will be checked out to desired branch and `git pull` will be called to download changes from remote repository. If package is not present in the workspace, it will be installed by using `gulp install` task. This task will also recreate symbolic links between packages (and remove unused ones).
+Additionally this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
 
 ```
 gulp update --npm-update
@@ -234,7 +235,7 @@ gulp init
 
 ### Task Description
 
-Updates all dependencies that are currently in development mode. Checks them out to branch provided in `ckeditor5/package.json` and pulls changes from the remote repository. Optionally it can run `npm update` inside each dependency and main CKEditor 5 repository.
+Updates workspace to current configuration stored in `ckeditor5/package.json`. Checks out packages present in the workspace to correct branches and pulls changes from the remote repositories. If package is not present in the workspace - installs it using `gulp install` task. Additionally  it can run `npm update` inside each dependency and main CKEditor 5 repository.
 
 ### Examples
 
@@ -252,12 +253,16 @@ gulp update --npm-update
 
 ### Task Steps
 
+
 1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
-1. For each dependency that is currently in development mode:
-    1. Checks out repository to branch provided in `ckeditor5/package.json` (to `master` if no branch is provided)
-    1. Pulls changes from remote.
-    1. Runs `npm update` if `--npm-update` option was provided.
-1. Runs `npm update` inside CKEditor 5 repository if `--npm-update` option was provided.
+1. If dependency's repository is already cloned in the workspace:
+    1. Checks out repository to branch provided in `ckeditor5/package.json` (to `master` if no branch is provided).
+    1. Pulls changes to that branch.
+    1. if --npm-update was specified runs `npm update --dev` in that repository.
+    1. Recreate symbolic link between dependency and  `ckeditor5/node_modules`.
+1. If dependency's repository is not present in the workspace - runs `gulp install` on this dependency.
+1. Removes symbolic links to dependencies that are not used in current `ckeditor5/package.json` configuration.
+1. if `--npm-update` option was specified runs `npm update --dev` in main CKEditor 5 repository.
 
 ## gulp status
 
