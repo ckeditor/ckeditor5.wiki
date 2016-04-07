@@ -46,7 +46,7 @@ At this point all packages are installed inside `node_modules` directory and can
 +---workspace
     +---ckeditor5
         +---node_modules
-            +---ckeditor5-core
+            +---ckeditor5-engine
             +---ckeditor5-toolbar
 ```
 
@@ -64,14 +64,14 @@ For instance:
 +---workspace
     +---ckeditor5
     |   +---node_modules
-    |       +---ckeditor5-core     ---symlink-->  ../../ckeditor5-core
+    |       +---ckeditor5-engine     ---symlink-->  ../../ckeditor5-engine
     |       +---ckeditor5-toolbar  ---symlink-->  ../../ckeditor5-toolbar
     |
-    +---ckeditor5-core
+    +---ckeditor5-engine
     +---ckeditor5-toolbar
 ```
 
-In this example both `ckeditor5-core` and `ckeditor5-toolbar` are in the development mode. New commits can be made inside their corresponding repositories and at the same time these packages can be used in CKEditor 5 build process.
+In this example both `ckeditor5-engine` and `ckeditor5-toolbar` are in the development mode. New commits can be made inside their corresponding repositories and at the same time these packages can be used in CKEditor 5 build process.
 
 ### Note (Workarounding NPM's Limitations)
 
@@ -102,22 +102,22 @@ Our first approach was to use `npm dedupe` command, but it [fails on symlinked d
 
 ### Installing a Single Package in the Development Mode
 
-Initial state is described in [Cloning CKEditor 5 Repository](#cloning-ckeditor-5-repository). To use a development version of a chosen package use the `gulp install` task provided in the CKEditor 5 repository. For example, let's use [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core/) package in the development mode:
+Initial state is described in [Cloning CKEditor 5 Repository](#cloning-ckeditor-5-repository). To use a development version of a chosen package use the `gulp install` task provided in the CKEditor 5 repository. For example, let's use [`ckeditor5-engine`](https://github.com/ckeditor/ckeditor5-engine/) package in the development mode:
 
 ```
-gulp install --package ckeditor/ckeditor5-core
+gulp install --package ckeditor/ckeditor5-engine
 ```
 
-After the task is executed, `ckeditor5-core` package will be cloned inside the workspace directory and linked to CKEditor 5 `node_modules`:
+After the task is executed, `ckeditor5-engine` package will be cloned inside the workspace directory and linked to CKEditor 5 `node_modules`:
 
 ```
 +---workspace
     +---ckeditor5
     |   +---node_modules
-    |       +---ckeditor5-core  ---symlink-->  ../../ckeditor5-core
+    |       +---ckeditor5-engine  ---symlink-->  ../../ckeditor5-engine
     |       +--- (...)
     |
-    +---ckeditor5-core
+    +---ckeditor5-engine
 ```
 
 Package is now ready for further development and will be used by the CKEditor 5 builder.
@@ -153,7 +153,7 @@ gulp status
 Sample output for two packages in development mode:
 
 ```
-ckeditor5-core
+ckeditor5-engine
 ## master...origin/master
 ckeditor5-plugin-devtest
 ## master...origin/master
@@ -187,22 +187,22 @@ Installs selected dependency in development mode. Dependency will be cloned into
 * when providing local path to repository on disk:
 
 ```
-gulp install --package /home/user/workspace/ckeditor5-core
+gulp install --package /home/user/workspace/ckeditor5-engine
 ```
 
 * when providing GitHub URL - it can be either short or full URL, also with branch information:
 
 ```
-gulp install --package ckeditor/ckeditor5-core
-gulp install --package https://github.com/ckeditor/ckeditor5-core.git
-gulp install --package git@github.com:ckeditor/ckeditor5-core.git
-gulp install --package ckeditor/ckeditor5-core#branch-name
+gulp install --package ckeditor/ckeditor5-engine
+gulp install --package https://github.com/ckeditor/ckeditor5-engine.git
+gulp install --package git@github.com:ckeditor/ckeditor5-engine.git
+gulp install --package ckeditor/ckeditor5-engine#branch-name
 ```
 
 * when providing package name used in NPM. In this situation the task will try to reach NPM to obtain GitHub URL from package information and clone it to `workspace` directory:
 
 ```
-gulp install --package ckeditor5-core
+gulp install --package ckeditor5-engine
 ```
 
 ### Task Steps
