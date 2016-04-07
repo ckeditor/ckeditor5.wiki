@@ -1,3 +1,12 @@
+## March 30, 2016
+
+Last few weeks were very productive for the CKEditor 5 team:
+
+*   We decided to split CKEditor core into [UI](https://github.com/ckeditor/ckeditor5-ui) and [Engine](https://github.com/ckeditor/ckeditor5-engine), since these two parts work interdependently of one another. We also extracted common utilities to [a separate repository](https://github.com/ckeditor/ckeditor5-utils)and moved core classes which implement the base architecture to [the main CKEditor 5 repository](https://github.com/ckeditor/ckeditor5).
+*   Besides splitting, we also started to glue relevant parts together to create [an editor with all necessary pieces](https://github.com/ckeditor/ckeditor5/issues/116). From the very beginning CKEditor 5 will be able to transform not only one, but [multiple editable areas into a single editor](https://github.com/ckeditor/ckeditor5/issues/119).
+*   Thanks to having it all glued together, we were able to check what we have been missing in order to run the first sample. The most important parts missing are the selection handling and conversion ([from the model to the view](https://github.com/ckeditor/ckeditor5-engine/issues/179) and [from the view to the model](https://github.com/ckeditor/ckeditor5-engine/issues/180)). We have spent the last few weeks prototyping converters to solve various cases and obtained code which is as simple as possible, yet flexible enough to solve all problems. Now we just need to polish it. This week we have also started working on the selection.
+*   At the same time the first CKEditor 5 theme has been introduced as a result of [the public discussion](https://github.com/ckeditor/ckeditor5-design/issues?utf8=%E2%9C%93&q=label%3AUX+theme). Say hello to [Lark](https://github.com/ckeditor/ckeditor5-theme-lark)!
+
 ## March 1, 2016
 
 We're continuing our work on the topics that we've started two weeks ago.
