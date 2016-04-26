@@ -1,3 +1,17 @@
+## April 26 2016
+
+Last week we have witnessed a big moment for the CKEditor 5 team - we have integrated together multiple pieces of [the engine](https://github.com/ckeditor/ckeditor5-engine) and everything worked just fine!
+
+[![Wow... we've just glued together @CKEditor 5 components which we've been developing separately for the last 1.5 year and they worked! :)](https://raw.githubusercontent.com/ckeditor/ckeditor5-design/assets/tweet-screenshot-glue-all-the-things.png)](https://twitter.com/reinmarpl/status/723493243061719041)
+
+We have been working on different parts of the engine for more than a year and a half, but we have never seen them working together in a real environment. Of course, [the code has been thoroughly tested](https://twitter.com/reinmarpl/status/720995103028994049), but we still could not be sure that we have predicted everything.
+
+What precisely worked? The entire editing engine (except selection handling which is not ready yet). Data inserted to the model through OT-ready operations were converted to a virtual DOM representation and then rendered to the DOM. Afterwards, editing events (such as typing, deletion, etc.) which happened on the DOM were properly handled, controllers modified the model and all these changes were once again rendered (on request).
+
+Visually the outcome looks like a very basic text editor, nevertheless we were really thrilled! :)
+
+We have also implemented a theme and icon builder. [Part of the engine](https://twitter.com/reinmarpl/status/720976335695450112) landed on master and we began working on utilities for generating converters (the existing API is very low-level). We finished first versions of [Delete](https://github.com/ckeditor/ckeditor5-delete/pull/2) and [Enter](https://github.com/ckeditor/ckeditor5-enter/pull/6) support and started working on [typing](https://github.com/ckeditor/ckeditor5-typing/issues/1). We have also progressed on the selection handling and hope to see it ready in two weeks. Selection covers more than half of [issues left in the 0.1.0 milestone in the engine](https://github.com/ckeditor/ckeditor5-engine/milestones/0.1.0), so we may be able to create a developer demo soon!
+
 ## March 30, 2016
 
 Last few weeks were very productive for the CKEditor 5 team:
