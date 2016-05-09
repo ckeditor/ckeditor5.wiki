@@ -1,4 +1,4 @@
-## April 26 2016
+## April 26, 2016
 
 Last week we have witnessed a big moment for the CKEditor 5 team - we have integrated together multiple pieces of [the engine](https://github.com/ckeditor/ckeditor5-engine) and everything worked just fine!
 
