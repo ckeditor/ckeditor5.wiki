@@ -235,7 +235,7 @@ gulp init
 
 ### Task Description
 
-Updates workspace to current configuration stored in `ckeditor5/package.json`. Checks out packages present in the workspace to correct branches and pulls changes from the remote repositories. If package is not present in the workspace - installs it using `gulp install` task. Additionally  it can run `npm update` inside each dependency and main CKEditor 5 repository.
+Updates workspace to current configuration stored in `ckeditor5/package.json`. Fetches all branches from each origin in every repository (main and dependency). Checks out packages present in the workspace to correct branches and pulls changes from the remote repositories. If package is not present in the workspace - installs it using `gulp install` task. Additionally  it can run `npm update` inside each dependency and main CKEditor 5 repository.
 
 ### Examples
 
@@ -254,8 +254,10 @@ gulp update --npm-update
 ### Task Steps
 
 
+1. Fetches all branches from each origin in main `ckeditor5` repository.
 1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
 1. If dependency's repository is already cloned in the workspace:
+    1. Fetches all branches from each origin in this repository.
     1. Checks out repository to branch provided in `ckeditor5/package.json` (to `master` if no branch is provided).
     1. Pulls changes to that branch.
     1. if --npm-update was specified runs `npm update --dev` in that repository.
