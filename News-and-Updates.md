@@ -1,3 +1,19 @@
+## May 16, 2016
+
+For the last two weeks part of the team was involved in maintenance tasks, while the other part was working hard on closing the selection rendering and conversion. However, we are a few steps closer to the first milestone:
+
+* [Converter builders](https://github.com/ckeditor/ckeditor5-engine/issues/296) were introduced. They implement a high-level API for created converters between the model and the view.
+* [Utils for testing the editing view](https://github.com/ckeditor/ckeditor5-engine/issues/360) were implemented. This allowed us to simplify many existing tests and speed up testing the view.
+* Two issues required by the typing feature were closed – the [diffToChanges() function](https://github.com/ckeditor/ckeditor5-utils/issues/26) and [change buffer](https://github.com/ckeditor/ckeditor5-typing/issues/5).
+* Simple [DOM utils](https://github.com/ckeditor/ckeditor5-utils/issues/6) were implemented.
+* [We have split the `utils.js` file into many small modules](https://github.com/ckeditor/ckeditor5-utils/issues/12).
+
+Other than that we are close to finishing a couple of other tasks:
+
+* [The first creator](https://github.com/ckeditor/ckeditor5-creator-classic/issues/1) is nearly on review.
+* [Undo manager](https://github.com/ckeditor/ckeditor5-undo/pull/1) is on review and a [part of it was already](https://github.com/ckeditor/ckeditor5-engine/issues/389) merged.
+* CKEditor 5 builder [has been modified in a way that will enable CKEditor 5 to become other project's dependency](https://github.com/ckeditor/ckeditor5/issues/145). Previously CKEditor 5 could only be built in standalone mode.
+
 ## April 26, 2016
 
 Last week we have witnessed a big moment for the CKEditor 5 team - we have integrated together multiple pieces of [the engine](https://github.com/ckeditor/ckeditor5-engine) and everything worked just fine!
