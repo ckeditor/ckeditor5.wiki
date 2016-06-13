@@ -150,6 +150,8 @@ To get short Git status from all repositories:
 gulp status
 ```
 
+Alias: `gulp st`.
+
 Sample output for two packages in development mode:
 
 ```
@@ -159,8 +161,6 @@ ckeditor5-plugin-devtest
 ## master...origin/master
 ```
 
-This task is also available under `gulp st`.
-
 #### Updating Packages
 
 To update Git repositories of packages in development mode:
@@ -169,13 +169,7 @@ To update Git repositories of packages in development mode:
 gulp update
 ```
 
-or
-
-```
-gulp pull
-```
-
-Above commands do the same things and can be used alternatively.
+Alias: `gulp pull`.
 
 This task will update workspace to configuration stored in `package.json` in main CKEditor 5 repository. It operates on each package with `ckeditor5-` prefix. If package is already in the workspace, it will be checked out to desired branch and `git pull` will be called to download changes from remote repository. If package is not present in the workspace, it will be installed by using `gulp install` task. This task will also recreate symbolic links between packages (and remove unused ones).
 Additionally this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
