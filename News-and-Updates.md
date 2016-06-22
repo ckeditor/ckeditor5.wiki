@@ -16,7 +16,7 @@ We also defined the first milestone – 0.1.0, the first demo-able version. Havi
 
 ### CKEditor 5 Hackathon
 
-[![CKEditor 5 Hackathon logo](http://c.cksource.com/a/1/img/blog/ckeditor5_hackathon.png)](http://ckeditor.com/blog/CKEditor-5-Hackathon)
+[![CKEditor 5 Hackathon logo](https://c.cksource.com/a/1/img/blog/ckeditor5_hackathon.png)](http://ckeditor.com/blog/CKEditor-5-Hackathon)
 
 In the meantime, we also held the first (internal) CKEditor 5 hackathon – a 2-day event during which we wanted to test the capabilities of the new engine. The results were amazing – we have been able to code proof-of-concepts of features like selective undo, editable table of contents (different view into the same model), Markdown editor, or suggestion mode.
 
