@@ -1,3 +1,27 @@
+## June 22, 2016
+
+During the last month we focused on bringing the first real editor instance to life. We made a lot of refactoring and significant architecture changes on our way there, since we are constantly focused on keeping the technical debt at the lowest possible level.
+
+The effort paid off and we were able to present a working CKEditor 5 to the entire CKSource team on the [10 year anniversary meetup held in Warsaw](https://cksource.com/blog/CKSource%E2%80%8A%E2%80%94%E2%80%8AOpen-Source-for-10-Years).
+
+Here is the project status up to date:
+
+*   A functional and complete [core](https://github.com/ckeditor/ckeditor5), [engine](https://github.com/ckeditor/ckeditor5-engine) and [UI](https://github.com/ckeditor/ckeditor5-ui).
+*   First editor implementation – the [classic editor](https://github.com/ckeditor/ckeditor5-editor-classic).
+*   Following features are available: [typing](https://github.com/ckeditor/ckeditor5-typing), [delete](https://github.com/ckeditor/ckeditor5-delete), [Enter](https://github.com/ckeditor/ckeditor5-enter), [paragraph](https://github.com/ckeditor/ckeditor5-paragraph), [bold and italic](https://github.com/ckeditor/ckeditor5-basic-styles), [headings](https://github.com/ckeditor/ckeditor5-headings)and [undo](https://github.com/ckeditor/ckeditor5-undo).
+*   First theme – [lark](https://github.com/ckeditor/ckeditor5-theme-lark).
+*   The project has [100% code coverage](https://twitter.com/ckeditor/status/737998236355551232), complete API docs and a set of [development tools](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment).
+
+We also defined the first milestone – 0.1.0, the first demo-able version. Having all the code finished, we are now focusing on closing the most important issues (mostly bugs). We hope to finish this in about two weeks.
+
+### CKEditor 5 Hackathon
+
+[![CKEditor 5 Hackathon logo](http://c.cksource.com/a/1/img/blog/ckeditor5_hackathon.png)](http://ckeditor.com/blog/CKEditor-5-Hackathon)
+
+In the meantime, we also held the first (internal) CKEditor 5 hackathon – a 2-day event during which we wanted to test the capabilities of the new engine. The results were amazing – we have been able to code proof-of-concepts of features like selective undo, editable table of contents (different view into the same model), Markdown editor, or suggestion mode.
+
+More details, demos and source code on [CKEditor 5 hackathon repository on GitHub](https://github.com/ckeditor/ckeditor5-hackathon).
+
 ## May 16, 2016
 
 For the last two weeks part of the team was involved in maintenance tasks, while the other part was working hard on closing the selection rendering and conversion. However, we are a few steps closer to the first milestone:
