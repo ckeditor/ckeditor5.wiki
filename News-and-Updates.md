@@ -8,7 +8,7 @@ Here is the project status up to date:
 
 *   A functional and complete [core](https://github.com/ckeditor/ckeditor5), [engine](https://github.com/ckeditor/ckeditor5-engine) and [UI](https://github.com/ckeditor/ckeditor5-ui).
 *   First editor implementation – the [classic editor](https://github.com/ckeditor/ckeditor5-editor-classic).
-*   Following features are available: [typing](https://github.com/ckeditor/ckeditor5-typing), [delete](https://github.com/ckeditor/ckeditor5-delete), [Enter](https://github.com/ckeditor/ckeditor5-enter), [paragraph](https://github.com/ckeditor/ckeditor5-paragraph), [bold and italic](https://github.com/ckeditor/ckeditor5-basic-styles), [headings](https://github.com/ckeditor/ckeditor5-headings)and [undo](https://github.com/ckeditor/ckeditor5-undo).
+*   Following features are available: [typing](https://github.com/ckeditor/ckeditor5-typing), [delete](https://github.com/ckeditor/ckeditor5-delete), [Enter](https://github.com/ckeditor/ckeditor5-enter), [paragraph](https://github.com/ckeditor/ckeditor5-paragraph), [bold and italic](https://github.com/ckeditor/ckeditor5-basic-styles), [headings](https://github.com/ckeditor/ckeditor5-headings) and [undo](https://github.com/ckeditor/ckeditor5-undo).
 *   First theme – [lark](https://github.com/ckeditor/ckeditor5-theme-lark).
 *   The project has [100% code coverage](https://twitter.com/ckeditor/status/737998236355551232), complete API docs and a set of [development tools](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment).
 
