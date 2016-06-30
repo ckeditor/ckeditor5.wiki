@@ -1,10 +1,10 @@
-The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. You can read more about the architecture in the [Architecture Overview](https://github.com/ckeditor/ckeditor5-design/wiki/Architecture-Overview). The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which contains various development related resources such as:
+The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. You can read more about the architecture in the [Architecture Overview](https://github.com/ckeditor/ckeditor5-design/wiki/Architecture-Overview). The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which contains various development-related resources such as:
 
 * the builder,
-* setup of the testing environment,
-* other dev tools (simplifying the maintenance of multiple Git repositories).
+* the testing environment setup,
+* other development tools (simplifying the maintenance of multiple Git repositories).
 
-The CKEditor 5 code [uses multiple ECMAScript 6+ features](https://github.com/ckeditor/ckeditor5-design/wiki/Coding) including ES6 modules which are not yet supported by any browser. Because of this and the multi-package architecture, building process must have been introduced.
+The CKEditor 5 code [uses multiple ECMAScript 6+ features](https://github.com/ckeditor/ckeditor5-design/wiki/Coding) including ES6 modules which are not yet supported by any browser. Because of this and the multi-package architecture, the building process had to be introduced.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ npm install -g gulp benderjs-cli
 
 Note: You may need to use `sudo` on Linux and Mac OS X.
 
-Then, create a workspace directory and clone there the [main repo](https://github.com/ckeditor/ckeditor5) and install its dependencies:
+Then, create a workspace directory and clone there the [main repository](https://github.com/ckeditor/ckeditor5) and install its dependencies:
 
 ```
 mkdir workspace
@@ -38,13 +38,13 @@ This may take a [while](https://github.com/npm/npm/issues/10380)...
 
 ### Building CKEditor
 
-When all the dependencies are installed, let's try to build CKEditor. In CKEditor 5, building means compiling files from multiple packages into one place. The process of concatenating and optimizing these files is called "bundling" and is not covered by this article.
+When all the dependencies are installed, you can try to build CKEditor. In CKEditor 5, building means compiling files from multiple packages into one place. The process of concatenating and optimizing these files is called "bundling" and is not covered by this article.
 
 ```
 gulp build
 ```
 
-The `gulp build` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor build in `workspace/ckeditor5/dist/amd/` directory:
+The `gulp build` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor build in the `workspace/ckeditor5/dist/amd/` directory:
 
 ```
 (master e38b3ab) p@m /workspace/ckeditor5> tree -L 3 dist/amd/
@@ -84,9 +84,9 @@ dist/amd/
 16 directories, 42 files
 ```
 
-Congrats! You can now test the code.
+Congratulations! You can now test the code.
 
-You can also run the builder in the watch mode, so it automatically executes every time some file changes. Just add the `--watch` param:
+You can also run the builder in the watch mode, so it automatically executes every time some file changes. Just add the `--watch` parameter:
 
 ```
 gulp build --watch
