@@ -25,6 +25,8 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 4. [`gulp status`](#gulp-status)
 5. [`gulp create-package`](#gulp-create-package)
 6. [`gulp relink`](#gulp-relink)
+7. [`gulp lint`](#gulp-lint)
+8. [`gulp lint-staged`](#gulp-lint-staged)
 
 ## Cloning CKEditor 5 Repository
 
@@ -335,3 +337,15 @@ gulp relink
 
 1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
 1. Creates symbolic link in `ckeditor5/node_modules` for each dependency that is currently in the development mode (was cloned in the `workspace` directory).
+
+## gulp lint
+
+### Task Description
+
+This task is present in each `ckedtor5-*` package. It starts [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on all JavaScript files in current repository. This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root.
+
+## gulp lint-staged
+
+### Task Description
+
+This task is present in each `ckedtor5-*` package. It starts [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on JavaScript files located in Git [staging area](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics#The-Three-States). This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root. This task is automatically executed before each commit to the repository.
