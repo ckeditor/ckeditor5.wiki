@@ -27,6 +27,8 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 6. [`gulp relink`](#gulp-relink)
 7. [`gulp lint`](#gulp-lint)
 8. [`gulp lint-staged`](#gulp-lint-staged)
+9. [`gulp test:node`](#gulp-testnode)
+10. [`gulp test:dev`](#gulp-testdev)
 
 ## Cloning CKEditor 5 Repository
 
@@ -342,7 +344,7 @@ gulp relink
 
 ### Task Description
 
-This task is present in each `ckedtor5-*` package. It starts [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on all JavaScript files in current repository. This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root.
+This task is present in each `ckedtor5-*` package. It executes [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on all JavaScript files in current repository. This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root.
 
 ### Examples
 
@@ -354,10 +356,37 @@ gulp lint
 
 ### Task Description
 
-This task is present in each `ckedtor5-*` package. It starts [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on JavaScript files located in Git [staging area](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics#The-Three-States). This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root. This task is automatically executed before each commit to the repository.
+This task is present in each `ckedtor5-*` package. It executes [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on JavaScript files located in Git [staging area](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics#The-Three-States). This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root. This task is automatically executed before each commit to the repository.
 
 ### Examples
 
 ```
 gulp lint-staged
+```
+
+## gulp test:node
+
+### Task Description
+
+Runs CKEditor 5 tests under Node.js environment. It excludes UI and theme packages from testing. It can perform building process before testing when `:build` option is added or create code coverage report when `:coverage` option is used.
+
+### Examples
+
+```
+gulp test:node
+gulp test:node:build
+gulp test:node:coverage
+```
+
+## gulp test:dev
+
+### Task Description
+
+Runs tests for development tools. It can also create code coverage report when `:coverage` option is used.
+
+### Examples
+
+```
+gulp test:dev
+gulp test:dev:coverage
 ```
