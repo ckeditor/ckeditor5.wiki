@@ -16,6 +16,7 @@ The other two requires additional tools to simplify the job, because handling mu
 4. How to switch the [whole repository to the development mode](#using-all-ckeditor-5-packages-in-the-development-mode).
 5. How to [create a new package](#creating-a-new-package).
 6. How to [pull changes to all packages and update their dependencies](#updating-packages).
+7. How to [bundle whole editor files into two files](#bundling).
 
 There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during the development:
 
@@ -29,6 +30,7 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 8. [`gulp lint-staged`](#gulp-lint-staged)
 9. [`gulp test:node`](#gulp-testnode)
 10. [`gulp test:dev`](#gulp-testdev)
+11. [`gulp bundle --config <path>`](#gulp-bundle)
 
 ## Cloning CKEditor 5 Repository
 
@@ -180,6 +182,84 @@ Additionally this task can call `npm update` in each package repository and the 
 
 ```
 gulp update --npm-update
+```
+
+## Bundling
+
+Bundle selected editor features in two files `ckeditor.js` and `ckeditor.css`, minified versions `ckeditor.min.js` and `ckeditor.min.css` are also created.
+
+### Bundlign Configuration
+To start you need a configuration file with specified editor and set of features which you want to include in the bundle. To do it you can:
+
+* Create your own configuration file:
+```javascript
+// example-config-file.js
+'use strict';
+
+module.exports = {
+    // Name of CKEditor instance exposed as global variable by a bundle.
+    moduleName: 'MyCKEditor',
+
+    // Path to specified editor module.
+    // It could be a path relative to `build/esnext/ckeditor5` directory e.g. `editor-classic/classic`
+    // or path relative to directory where build task will be executed `./full/path/to/custom/editor`.
+    //
+    // Note: file extension is appended automatically.
+    editor: 'editor-classic/classic',
+
+    // List of features.
+    //
+    // Note: file extension is appended automatically.
+    features: [
+        // It could be a plugin name only if plugin is a default CKEditor plugin.
+        'delete',
+
+        // It could be a path relative to `build/esnext/ckeditor5` directory.
+        `typing/typing`,
+
+        // Or it could be a path relative to directory where build task will be executed.
+        './path/to/some/custom/feature',
+    ]
+};
+```
+
+* Or use one of the proposed build configs `build-config-*` file from `dev/tasks/bundle/`.
+
+When you already have a configuration file you need to run bundle command with path to this file:
+```
+gulp bundle --config <path>
+```
+
+Example of use with one of the proposed build config:
+```
+gulp bundle --config dev/tasks/bundle/build-config-standard.js
+```
+
+### How To Use The Bundle
+Running bundle task creates bundled editor files in `build/` directory. `ckeditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config. 
+
+```HTML
+<!-- Example bundle initialization -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="bundle/ckeditor.css">
+    </head>
+    <body>
+        <div id="editor">
+            <h1>Hello!</h1>
+            <p>I'm a CKEditor5 instance.</p>
+        </div>
+
+        <script src="bundle/ckeditor.js">
+        <script>
+            const classicEditor = ClassicEditor.create( document.getElementById( 'editor' ), {
+                toolbar: [ 'headings', 'bold', 'italic', 'undo', 'redo' ]
+            } );
+        </script>
+    </body>
+</html>
 ```
 
 # List of Development Tasks
@@ -389,4 +469,15 @@ Runs tests for development tools. It can also create code coverage report when `
 ```
 gulp test:dev
 gulp test:dev:coverage
+```
+
+## gulp bundle --config \<path\>
+
+### Task Description
+
+Bundles specified in the configuration file editor and features in two files `ckeditor.js` and `ckeditor.css` and put it into `bundle/` directory.
+
+### Examples
+```
+gulp bundle --config dev/tasks/bundle/build-config-standard.js
 ```
