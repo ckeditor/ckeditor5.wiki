@@ -1,6 +1,8 @@
 ## July 6, 2016
 
-During the last two weeks we've closed all remaining tickets in 0.1.0 and we're preparing for the firstrelease.
+During the last two weeks we've closed all remaining tickets in 0.1.0 and we're preparing for the first release:
+
+![0.1.0 milestone – 403 tickets closed](https://raw.githubusercontent.com/ckeditor/ckeditor5-design/assets/0.1.0-milestone.png)
 
 On the final straight we've worked on most important stability issues, some API improvements and a couple new features:
 
