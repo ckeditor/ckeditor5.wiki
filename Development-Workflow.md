@@ -186,7 +186,7 @@ gulp update --npm-update
 
 ## Bundling
 
-Bundle selected editor features in two files `ckeditor.js` and `ckeditor.css`, minified versions `ckeditor.min.js` and `ckeditor.min.css` are also created.
+Bundle selected editor features into two files `ckeditor.js` and `ckeditor.css`, minified versions `ckeditor.min.js` and `ckeditor.min.css` are also created.
 
 ### Bundling Configuration
 To start you need a configuration file with specified editor and set of features which you want to include in the bundle. To do it you can:
@@ -475,7 +475,7 @@ gulp test:dev:coverage
 
 ### Task Description
 
-Bundles specified in the configuration file editor and features in two files `ckeditor.js` and `ckeditor.css` and put it into `bundle/` directory.
+Bundles specified in the configuration file editor and features into two files `ckeditor.js` and `ckeditor.css` and put it into `bundle/` directory.
 
 ### Examples
 ```
