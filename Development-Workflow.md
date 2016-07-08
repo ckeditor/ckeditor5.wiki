@@ -356,7 +356,7 @@ gulp lint
 
 ### Task Description
 
-This task is present in each `ckedtor5-*` package. It executes [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on JavaScript files located in Git [staging area](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics#The-Three-States). This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root. This task is automatically executed before each commit to the repository.
+This task is present in each `ckedtor5-*` package. It executes [JSCS](http://jscs.info/) and [JSHint](http://jshint.com/) checks on JavaScript files located in Git [staging area](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics#The-Three-States). This check is based on configuration files: `.jscsrc` and `.jshintrc` that are located in repository root. **This task is automatically executed before each commit to the repository**.
 
 ### Examples
 
