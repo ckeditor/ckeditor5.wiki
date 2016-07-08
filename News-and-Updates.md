@@ -1,3 +1,22 @@
+## July 6, 2016
+
+During the last two weeks we've closed all remaining tickets in 0.1.0 and we're preparing for the firstrelease.
+
+On the final straight we've worked on most important stability issues, some API improvements and a couple new features:
+
+* In the [engine](https://github.com/ckeditor/ckeditor5-engine):
+ * A [new version of history and undo](https://github.com/ckeditor/ckeditor5-engine/issues/410) has landed (with a series of related issues – [1](https://github.com/ckeditor/ckeditor5-undo/issues/8), [2](https://github.com/ckeditor/ckeditor5-typing/issues/7), [3](https://github.com/ckeditor/ckeditor5-engine/issues/443), [4](https://github.com/ckeditor/ckeditor5-undo/issues/7), [5](https://github.com/ckeditor/ckeditor5-undo/issues/6), [6](https://github.com/ckeditor/ckeditor5-undo/issues/2) and [7](https://github.com/ckeditor/ckeditor5-undo/issues/13)). Yep, it was a big refactoring, which resulted in a first stable undo/redo feature.
+ * [`TreeWalker` for the view](https://github.com/ckeditor/ckeditor5-engine/issues/255) has been introduced.
+ * [`Selection` has been split into `Selection` and `DocumentSelection`](https://github.com/ckeditor/ckeditor5-engine/issues/329) what allowed to fix [delete's feature integration with undo](https://github.com/ckeditor/ckeditor5-delete/issues/10).
+* In the [UI library](https://github.com/ckeditor/ckeditor5-ui):
+ * A [new utility to extend templates](https://github.com/ckeditor/ckeditor5-ui/issues/3) was implemented. We also took a chance to improve the code by decoupling the [`View`](https://github.com/ckeditor/ckeditor5-ui/blob/master/src/view.js) and [`Template`](https://github.com/ckeditor/ckeditor5-ui/blob/master/src/template.js) classes.
+ * The existing UI components were refactored to [apply the MVVM pattern more consistently](https://github.com/ckeditor/ckeditor5-ui/issues/26). This allowed to close a few more issues at once.
+* In the [core](https://github.com/ckeditor/ckeditor5):
+ * We created a [first bundler for CKEditor](https://github.com/ckeditor/ckeditor5/issues/187). It integrates [Rollup.js](http://rollupjs.org/) – an ES6 modules bundler that produces highly optimal results. Integration with other bundlers, such as [Webpack](https://webpack.github.io/) will be created later.
+ * We created a [tool to execute certain tasks on all CKEditor repositories](https://github.com/ckeditor/ckeditor5/pull/225). This will help significantly with repetitive tasks such as releasing, updating repeated files (e.g. [code style fixes](https://github.com/ckeditor/ckeditor5/issues/149)).
+
+Since 0.1.0 is coming to an end, we also worked on defining the next iterations. You can read more about the [proposed release model](https://github.com/ckeditor/ckeditor5/issues/24#issuecomment-229708806).
+
 ## June 22, 2016
 
 During the last month we focused on bringing the first real editor instance to life. We made a lot of refactoring and significant architecture changes on our way there, since we are constantly focused on keeping the technical debt at the lowest possible level.
