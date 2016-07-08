@@ -30,7 +30,7 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 8. [`gulp lint-staged`](#gulp-lint-staged)
 9. [`gulp test:node`](#gulp-testnode)
 10. [`gulp test:dev`](#gulp-testdev)
-11. [`gulp bundle --config <path>`](#gulp-bundle)
+11. [`gulp bundle --config <path>`](#gulp-bundle---config-path)
 
 ## Cloning CKEditor 5 Repository
 
