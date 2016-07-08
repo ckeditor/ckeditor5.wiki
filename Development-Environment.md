@@ -10,7 +10,7 @@ The CKEditor 5 code [uses multiple ECMAScript 6+ features](https://github.com/ck
 
 In order to start developing CKEditor 5 you will require:
 
-* [Node.js](https://nodejs.org/en/) >=5.0.0
+* [Node.js](https://nodejs.org/en/) >=6.0.0
 * npm >= 3.0.0 (comes together with Node.js)
 * [Git](https://git-scm.com/)
 
