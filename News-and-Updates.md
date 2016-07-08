@@ -1,4 +1,4 @@
-## July 6, 2016
+## July 8, 2016
 
 During the last two weeks we've closed all remaining tickets in 0.1.0 and we're preparing for the first release:
 
