@@ -252,7 +252,7 @@ Running bundle task creates bundled editor files in `build/` directory. `ckedito
             <p>I'm a CKEditor5 instance.</p>
         </div>
 
-        <script src="bundle/ckeditor.js">
+        <script src="bundle/ckeditor.js"></script>
         <script>
             const classicEditor = ClassicEditor.create( document.getElementById( 'editor' ), {
                 toolbar: [ 'headings', 'bold', 'italic', 'undo', 'redo' ]
