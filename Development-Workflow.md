@@ -7,7 +7,7 @@ There are three main workflows:
 3. Core development – developing multiple core packages at the same time.
 
 The first scenario is explained in the [Development Environment](./Development-Environment) guide.
-
+i
 The other two requires additional tools to simplify the job, because handling multiple NPM packages at the same time is cumbersome. This guide explains:
 
 1. How to [clone the CKEditor 5 repository](#cloning-ckeditor-5-repository).
@@ -197,7 +197,7 @@ To start you need a configuration file with specified editor and set of features
 'use strict';
 
 module.exports = {
-    // Name of CKEditor instance exposed as global variable by a bundle.
+    // Name of CKEditor constructor exposed as global variable by a bundle.
     moduleName: 'MyCKEditor',
 
     // Path to specified editor module.
