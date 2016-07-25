@@ -212,7 +212,7 @@ module.exports = {
     // Note: file extension is appended automatically.
     features: [
         // It could be a plugin name only if plugin is a default CKEditor plugin.
-        'delete',
+        'paragraph',
 
         // It could be a path relative to `build/esnext/ckeditor5` directory.
         `typing/typing`,
@@ -254,7 +254,7 @@ Running bundle task creates bundled editor files in `build/` directory. `ckedito
 
         <script src="bundle/ckeditor.js"></script>
         <script>
-            ClassicEditor.create( document.getElementById( 'editor' ), {
+            MyCKEditor.create( document.getElementById( 'editor' ), {
                 toolbar: [ 'headings', 'bold', 'italic', 'undo', 'redo' ]
             } )
             .then( function( editor ) {
