@@ -31,6 +31,13 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 9. [`gulp test:node`](#gulp-testnode)
 10. [`gulp test:dev`](#gulp-testdev)
 11. [`gulp bundle --config <path>`](#gulp-bundle---config-path)
+12. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
+    12. [Available functions](#available-functions)
+        12. [`bump-year`](#bump-year)
+        12. [`git-commit --message <commit message>`](#git-commit---message-commit-message)
+        12. [`git-push`](#git-push)
+        12. [`remove-use-strict`](#remove-use-strict)
+        12. [`sh --cmd <command>`](#sh---cmd-command)
 
 ## Cloning CKEditor 5 Repository
 
@@ -236,7 +243,7 @@ gulp bundle --config dev/tasks/bundle/build-config-standard.js
 ```
 
 ### How To Use The Bundle
-Running bundle task creates bundled editor files in `build/` directory. `ckeditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config. 
+Running bundle task creates bundled editor files in `build/` directory. `ckeditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
 
 ```HTML
 <!-- Example bundle initialization -->
@@ -393,7 +400,7 @@ gulp create-package
 
 1. Gathers information that will be included in the new package's `package.json`:
     1. Asks for package name.
-    1. Asks for application full name. 
+    1. Asks for application full name.
     1. Asks for initial package version.
     1. Asks for GitHub URL.
 1. Initializes Git repository in `workspace` directory by executing `git init` command.
@@ -486,4 +493,92 @@ Bundles specified in the configuration file editor and features into two files `
 ### Examples
 ```
 gulp bundle --config dev/tasks/bundle/build-config-standard.js
+```
+
+## gulp exec --task \<task\> [--repository \<repository name\>] [--include-root]
+
+### Task Description
+
+Processes CKEditor 5 packages using custom functions.
+
+#### Optional parameters
+
+##### `--repository`
+
+Picks specific repository to process.
+
+```
+gulp exec --task bump-year --repository ckeditor5-utils
+```
+
+##### `--include-root`
+
+Adds root directory to the list of directories to process. At the moment this is the `ckeditor5` directory.
+
+```
+gulp exec --task bump-year --include-root
+```
+
+### Examples
+
+* Process all workspace's directories:
+
+```
+gulp exec --task bump-year
+```
+
+* Process just `ckeditor/ckeditor5-engine`:
+
+```
+gulp exec --task bump-year --repository ckeditor5-engine
+```
+
+* Process only root directory:
+
+```
+gulp exec --task git-commit --include-root --repository ckeditor5
+```
+
+### Available functions
+
+Functions can be found in [`ckeditor5-dev-env`](https://github.com/ckeditor/ckeditor5-dev-env/tree/master/lib/tasks/exec/functions).
+
+#### `bump-year`
+
+Updates the Copyright's year in all files.
+
+```
+gulp exec --task bump-year
+```
+
+#### `git-commit --message <commit message>`
+
+Commits changes to repository's current branch. Commit message is specified by `--message` parameter.
+
+```
+gulp exec --task git-commit --message "Updated readme."
+```
+
+#### `git-push`
+
+Pushes repository changes to default remote.
+
+```
+gulp exec --task git-push
+```
+
+#### `remove-use-strict`
+
+Deletes `'use strict';` directive from source files.
+
+```
+gulp exec --task remove-use-strict
+```
+
+#### `sh --cmd <command>`
+
+Runs any command in packages' directories provided by `--cmd` parameter.
+
+```
+gulp exec --task sh --cmd "npm install"
 ```
