@@ -545,7 +545,7 @@ Functions can be found in [`ckeditor5-dev-env`](https://github.com/ckeditor/cked
 
 #### `bump-year`
 
-Updates the Copyright's year in all files.
+Updates the Copyright's year in all files. **Please note that year to update to is hardcoded in the task code.**
 
 ```
 gulp exec --task bump-year
