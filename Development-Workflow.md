@@ -226,7 +226,13 @@ module.exports = {
 
         // Or it could be a path relative to directory where build task will be executed.
         './path/to/some/custom/feature',
-    ]
+    ],
+    
+    // The format of the generated bundle.
+    //
+    // Note: More information about [available formats](https://github.com/rollup/rollup/wiki/JavaScript-API#format)
+    // you can find in Rollup.js documentation.
+    format: 'iife'
 };
 ```
 
@@ -239,7 +245,7 @@ gulp bundle --config <path>
 
 Example of use with one of the proposed build config:
 ```
-gulp bundle --config dev/bundles/build-config-standard.js
+gulp bundle --config dev/tasks/bundle/build-config-standard.js
 ```
 
 ### How To Use The Bundle
@@ -492,7 +498,7 @@ Bundles specified in the configuration file editor and features into two files `
 
 ### Examples
 ```
-gulp bundle --config dev/bundles/build-config-standard.js
+gulp bundle --config dev/tasks/bundle/build-config-standard.js
 ```
 
 ## gulp exec --task \<task\> [--repository \<repository name\>] [--include-root]
