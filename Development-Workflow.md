@@ -236,7 +236,7 @@ module.exports = {
 };
 ```
 
-* Or use one of the proposed build configs `build-config-*` file from `dev/tasks/bundle/`.
+* Or use one of the proposed build configs `build-config-*` file from `dev/bundles/`.
 
 When you already have a configuration file you need to run bundle command with path to this file:
 ```
