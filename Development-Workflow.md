@@ -492,7 +492,7 @@ Bundles specified in the configuration file editor and features into two files `
 
 ### Examples
 ```
-gulp bundle --config dev/tasks/bundle/build-config-standard.js
+gulp bundle --config dev/bundles/build-config-standard.js
 ```
 
 ## gulp exec --task \<task\> [--repository \<repository name\>] [--include-root]
