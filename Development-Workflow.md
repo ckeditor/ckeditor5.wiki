@@ -239,7 +239,7 @@ gulp bundle --config <path>
 
 Example of use with one of the proposed build config:
 ```
-gulp bundle --config dev/tasks/bundle/build-config-standard.js
+gulp bundle --config dev/bundles/build-config-standard.js
 ```
 
 ### How To Use The Bundle
