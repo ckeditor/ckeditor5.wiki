@@ -213,6 +213,11 @@ module.exports = {
     //
     // Note: file extension is appended automatically.
     editor: 'editor-classic/classic',
+    
+    // Specify path where bundled editor will be saved.
+    //
+    // Note: This path is optional and should be relative to `config.BUNDLE_DIR`.
+    path: '.',
 
     // List of features.
     //
@@ -249,7 +254,9 @@ gulp bundle --config dev/bundles/build-config-standard.js
 ```
 
 ### How To Use The Bundle
-Running bundle task creates bundled editor files in `build/` directory. `ckeditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
+Running bundle task creates bundled editor files in `build/` directory. `MyCKEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
+
+The output directory can be modified by the `path` variable in config. However, the output path will be a relative path to `build/` directory. 
 
 ```HTML
 <!-- Example bundle initialization -->
@@ -257,7 +264,7 @@ Running bundle task creates bundled editor files in `build/` directory. `ckedito
 <html>
     <head>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="bundle/ckeditor.css">
+        <link rel="stylesheet" href="bundle/MyCKEditor.css">
     </head>
     <body>
         <div id="editor">
@@ -265,7 +272,7 @@ Running bundle task creates bundled editor files in `build/` directory. `ckedito
             <p>I'm a CKEditor5 instance.</p>
         </div>
 
-        <script src="bundle/ckeditor.js"></script>
+        <script src="bundle/MyCKEditor.js"></script>
         <script>
             MyCKEditor.create( document.getElementById( 'editor' ), {
                 toolbar: [ 'headings', 'bold', 'italic', 'undo', 'redo' ]
