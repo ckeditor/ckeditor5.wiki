@@ -205,7 +205,7 @@ To start you need a configuration file with specified editor and set of features
 
 module.exports = {
     // Name of CKEditor constructor exposed as global variable by a bundle.
-    moduleName: 'MyCKEditor',
+    moduleName: 'ClassicEditor',
 
     // Path to specified editor module.
     // It could be a path relative to `build/esnext/ckeditor5` directory e.g. `editor-classic/classic`
@@ -254,9 +254,9 @@ gulp bundle --config dev/bundles/build-config-standard.js
 ```
 
 ### How To Use The Bundle
-Running bundle task creates bundled editor files in `build/` directory. `MyCKEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
+Running bundle task creates bundled editor files in `build/dist/` directory. `ClassicEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
 
-The output directory can be modified by the `path` variable in config. However, the output path will be a relative path to `build/` directory. 
+The output directory can be modified by the `path` variable in config. However, the output path will be a relative path to `build/dist/` directory. 
 
 ```HTML
 <!-- Example bundle initialization -->
@@ -264,7 +264,7 @@ The output directory can be modified by the `path` variable in config. However, 
 <html>
     <head>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="bundle/MyCKEditor.css">
+        <link rel="stylesheet" href="build/dist/ClassicEditor.css">
     </head>
     <body>
         <div id="editor">
@@ -272,9 +272,9 @@ The output directory can be modified by the `path` variable in config. However, 
             <p>I'm a CKEditor5 instance.</p>
         </div>
 
-        <script src="bundle/MyCKEditor.js"></script>
+        <script src="build/dist/ClassicEditor.js"></script>
         <script>
-            MyCKEditor.create( document.getElementById( 'editor' ), {
+            ClassicEditor.create( document.getElementById( 'editor' ), {
                 toolbar: [ 'headings', 'bold', 'italic', 'undo', 'redo' ]
             } )
             .then( function( editor ) {
@@ -501,7 +501,7 @@ gulp test:dev:coverage
 
 ### Task Description
 
-Bundles specified in the configuration file editor and features into two files `ckeditor.js` and `ckeditor.css` and put it into `bundle/` directory.
+Bundles specified in the configuration file editor and features into two files and put it into `build/dist/` directory.
 
 ### Examples
 ```
