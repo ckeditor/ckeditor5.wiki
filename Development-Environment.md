@@ -44,44 +44,31 @@ When all the dependencies are installed, you can try to build CKEditor. In CKEdi
 gulp build
 ```
 
-The `gulp build` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor build in the `workspace/ckeditor5/dist/amd/` directory:
+The `gulp build` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor build in the `workspace/ckeditor5/build/modules/amd/` directory:
 
 ```
-(master e38b3ab) p@m /workspace/ckeditor5> tree -L 3 dist/amd/
-dist/amd/
-├── ckeditor.js
+(master db275dc) p@m /workspace/ckeditor5> tree -L 3 build/modules/amd/
+build/modules/amd
 ├── ckeditor5
+│   ├── basic-styles
+│   │   ├── boldengine.js
+│   │   ├── bold.js
+│   │   ├── italicengine.js
+│   │   └── italic.js
 │   ├── core
-│   │   ├── ckeditor.js
-│   │   ├── ckeditorerror.js
-│   │   ├── ...
-│   │   ├── utils-diff.js
-│   │   └── utils.js
-│   ├── load.js
-│   ├── load__cjs.js
-│   ├── load__esnext.js
-│   └── path.js
-└── tests
-    ├── _utils
-    │   ├── amd.js
-    │   └── utils.js
-    ├── ckeditor.js
-    ├── core
-    │   ├── _utils
-    │   ├── ckeditor.html
-    │   ├── ckeditor.js
-    │   ├── ...
-    │   ├── ui
-    │   ├── utils-diff.js
-    │   ├── utils-tests
-    │   └── utils.js
-    ├── load.js
-    ├── path.js
-    └── utils-tests
-        ├── amd.js
-        └── createsinonsandbox.js
+│   │   ├── command
+│   │   ├── editor
+│   │   ├── feature.js
+│   │   ├── keystrokehandler.js
+│   │   ├── load.js
+│   │   ├── plugincollection.js
+│   │   └── plugin.js
+│   ├── editor-classic
+│   │   ├── classiceditorui.js
+│   │   └── classic.js
+...
 
-16 directories, 42 files
+78 directories, 133 files
 ```
 
 Congratulations! You can now test the code.
