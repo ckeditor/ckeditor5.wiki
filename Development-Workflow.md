@@ -109,7 +109,7 @@ There is a problem with this approach: each package in development mode has its 
 
 In this situation `ckeditor5-c` is shared between `ckeditor5-a` and `ckeditor5-b` and is also used in CKEditor 5 repository.
 
-Our first approach was to use `npm dedupe` command, but it [fails on symlinked directories](https://github.com/npm/npm/issues/7742). Other than that, packages in development mode need their own `devDependencies` for testing and using JSHint/JSCS. We decided (after trying several approaches [#36](https://github.com/ckeditor/ckeditor5/issues/36), [#43](https://github.com/ckeditor/ckeditor5/issues/43)) that packages in development mode will be treated as autonomous repositories and we will not depend on `npm dedupe`. Dealing with duplicated dependencies is a task for CKEditor 5 builder. You can read more about the builder in the [Development Environment](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment) guide.
+Our first approach was to use `npm dedupe` command, but it [fails on symlinked directories](https://github.com/npm/npm/issues/7742). Other than that, packages in development mode need their own `devDependencies` for testing and using JSHint/JSCS. We decided (after trying several approaches [#36](https://github.com/ckeditor/ckeditor5/issues/36), [#43](https://github.com/ckeditor/ckeditor5/issues/43)) that packages in development mode will be treated as autonomous repositories and we will not depend on `npm dedupe`. Dealing with duplicated dependencies is a task for CKEditor 5 compiler. You can read more about the compiler in the [Development Environment](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment) guide.
 
 ## Developing Packages
 
