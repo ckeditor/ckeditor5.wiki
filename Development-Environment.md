@@ -1,6 +1,7 @@
-The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. You can read more about the architecture in the [Architecture Overview](https://github.com/ckeditor/ckeditor5-design/wiki/Architecture-Overview). The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which contains various development-related resources such as:
+The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. You can read more about the architecture in the [Architecture Overview](https://github.com/ckeditor/ckeditor5-design/wiki/Architecture-Overview). The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which installs all project dependencies and various development-related resources such as:
 
-* the builder,
+* the compiler,
+* the bundler,
 * the testing environment setup,
 * other development tools (simplifying the maintenance of multiple Git repositories).
 
@@ -36,15 +37,15 @@ npm install
 
 This may take a [while](https://github.com/npm/npm/issues/10380)...
 
-### Building CKEditor
+### Compiling CKEditor
 
-When all the dependencies are installed, you can try to build CKEditor. In CKEditor 5, building means compiling files from multiple packages into one place. The process of concatenating and optimizing these files is called "bundling" and is not covered by this article.
+When all the dependencies are installed, you can try to compile CKEditor. In CKEditor 5 we **compile** files from multiple packages into one place. The process of concatenating and optimizing these files is called "bundling" and is not covered by this article.
 
 ```
-gulp build
+gulp compile
 ```
 
-The `gulp build` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor build in the `workspace/ckeditor5/build/modules/amd/` directory:
+The `gulp compile` task is going to take all `ckeditor5-*` packages which it can find in the current workspace and will create a CKEditor compiled version in the `workspace/ckeditor5/build/modules/amd/` directory:
 
 ```
 (master db275dc) p@m /workspace/ckeditor5> tree -L 3 build/modules/amd/
@@ -73,10 +74,10 @@ build/modules/amd
 
 Congratulations! You can now test the code.
 
-You can also run the builder in the watch mode, so it automatically executes every time some file changes. Just add the `--watch` parameter:
+You can also run the compiler in the watch mode, so it automatically executes every time some file changes. Just add the `--watch` parameter:
 
 ```
-gulp build --watch
+gulp compile --watch
 ```
 
 ## Running Tests
