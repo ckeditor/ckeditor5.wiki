@@ -258,7 +258,7 @@ gulp build --config dev/bundles/build-config-standard.js
 ```
 
 ### How To Use The Bundle
-Running bundle task creates bundled editor files in `build/dist/` directory. `ClassicEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
+Running build task creates bundled editor files in `build/dist/` directory. `ClassicEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
 
 The output directory can be modified by the `path` variable in config. However, the output path will be a relative path to `build/dist/` directory. 
 
