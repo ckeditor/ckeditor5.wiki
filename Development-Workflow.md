@@ -16,7 +16,7 @@ The other two requires additional tools to simplify the job, because handling mu
 4. How to switch the [whole repository to the development mode](#using-all-ckeditor-5-packages-in-the-development-mode).
 5. How to [create a new package](#creating-a-new-package).
 6. How to [pull changes to all packages and update their dependencies](#updating-packages).
-7. How to [bundle whole editor files into two files](#bundling).
+7. How to [compile and bundle whole editor into two files](#building).
 
 There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during the development:
 
@@ -30,7 +30,7 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 8. [`gulp lint-staged`](#gulp-lint-staged)
 9. [`gulp test:node`](#gulp-testnode)
 10. [`gulp test:dev`](#gulp-testdev)
-11. [`gulp bundle --config <path>`](#gulp-bundle---config-path)
+11. [`gulp build --config <path>`](#gulp-build---config-path)
 12. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
     12. [Available functions](#available-functions)
         12. [`bump-year`](#bump-year)
@@ -191,9 +191,13 @@ Additionally this task can call `npm update` in each package repository and the 
 gulp update --npm-update
 ```
 
-## Bundling
+## Building
 
-Bundle selected editor features into two files `ckeditor.js` and `ckeditor.css`, minified versions `ckeditor.min.js` and `ckeditor.min.css` are also created.
+Building consists of two steps:
+* compiling - that is described in [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor) 
+* bundling - combines selected editor features into two files: `*.js` and `*.css`, minified versions `*.min.js` and `*.min.css` are also created.
+
+Compiling is performed without any configuration, although bundling requires some configuration that needs to be provided to the builder.
 
 ### Bundling Configuration
 To start you need a configuration file with specified editor and set of features which you want to include in the bundle. To do it you can:
@@ -241,16 +245,16 @@ module.exports = {
 };
 ```
 
-* Or use one of the proposed build configs `build-config-*` file from `dev/bundles/`.
+* Or use one of the proposed bundle configs `build-config-*` file from `dev/bundles/`.
 
-When you already have a configuration file you need to run bundle command with path to this file:
+When you already have a configuration file you need to run build command with path to this file:
 ```
-gulp bundle --config <path>
+gulp build --config <path>
 ```
 
-Example of use with one of the proposed build config:
+Example of use with one of the proposed build configs:
 ```
-gulp bundle --config dev/bundles/build-config-standard.js
+gulp build --config dev/bundles/build-config-standard.js
 ```
 
 ### How To Use The Bundle
@@ -497,11 +501,11 @@ gulp test:dev
 gulp test:dev:coverage
 ```
 
-## gulp bundle --config \<path\>
+## gulp build --config \<path\>
 
 ### Task Description
 
-Bundles specified in the configuration file editor and features into two files and put it into `build/dist/` directory.
+Compiles the code and bundles editor with selected features into two files. Output is placed into `build/dist/` directory.
 
 ### Examples
 ```
