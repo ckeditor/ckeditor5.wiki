@@ -257,6 +257,8 @@ Example of use with one of the proposed build configs:
 gulp build --config dev/bundles/build-config-standard.js
 ```
 
+Above configuration is set as default. It means when you don't pass the `config` value, bundler will use the default configuration.
+
 ### How To Use The Bundle
 Running build task creates bundled editor files in `build/dist/` directory. `ClassicEditor.js` file exposes global variable (defined by `moduleName` in configuration file) with CKEditor instance. Each plugin defined in configuration file is already registered in CKEditor instance and there is no need to set it in the editor config.
 
