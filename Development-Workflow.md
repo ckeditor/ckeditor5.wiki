@@ -30,14 +30,15 @@ There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during t
 8. [`gulp lint-staged`](#gulp-lint-staged)
 9. [`gulp test:node`](#gulp-testnode)
 10. [`gulp test:dev`](#gulp-testdev)
-11. [`gulp build --config <path>`](#gulp-build---config-path)
-12. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
-    12. [Available functions](#available-functions)
-        12. [`bump-year`](#bump-year)
-        12. [`git-commit --message <commit message>`](#git-commit---message-commit-message)
-        12. [`git-push`](#git-push)
-        12. [`remove-use-strict`](#remove-use-strict)
-        12. [`sh --cmd <command>`](#sh---cmd-command)
+11. [`gulp compile [--formats] [--watch]`](#gulp-compile---formats---watch)
+12. [`gulp build --config <path>`](#gulp-build---config-path)
+13. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
+    13. [Available functions](#available-functions)
+        13. [`bump-year`](#bump-year)
+        13. [`git-commit --message <commit message>`](#git-commit---message-commit-message)
+        13. [`git-push`](#git-push)
+        13. [`remove-use-strict`](#remove-use-strict)
+        13. [`sh --cmd <command>`](#sh---cmd-command)
 
 ## Cloning CKEditor 5 Repository
 
@@ -194,7 +195,7 @@ gulp update --npm-update
 ## Building
 
 Building consists of two steps:
-* compiling - that is described in [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor) 
+* compiling - that is described in [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor) and [`gulp compile` task](#gulp-compile---formats---watch),
 * bundling - combines selected editor features into two files: `*.js` and `*.css`, minified versions `*.min.js` and `*.min.css` are also created.
 
 Compiling is performed without any configuration, although bundling requires some configuration that needs to be provided to the builder.
@@ -503,15 +504,48 @@ gulp test:dev
 gulp test:dev:coverage
 ```
 
+## gulp compile [--formats] [--watch]
+
+Takes code from multiple `ckeditor5-*` packages and moves it to the `build/modules`, creating proper directory structure. It is also able to convert ES6 module syntax to AMD or CommonJS. 
+
+See also: [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor).
+
+### Examples
+
+By default it compiles CKEditor 5 to AMD module syntax and stores it in `build/modules/amd`:
+```
+gulp compile
+```
+
+Output module syntax can be specified by adding `--formats` option. Each format will be placed in separate directory under `build/modules`:
+```
+gulp compile --formats amd
+gulp compile --formats cjs
+gulp compile --formats esnext
+```
+
+Multiple formats can be specified in one call:
+```
+gulp compile --formats amd,cjs,esnext
+```
+
+Compiler can be run in the watch mode, it will execute each time some file changes:
+```
+gulp compile --watch
+gulp compile --formats amd,cjs,esnext --watch
+```
+
 ## gulp build --config \<path\>
 
 ### Task Description
 
 Compiles the code and bundles editor with selected features into two files. Output is placed into `build/dist/` directory.
 
+See also: [Building](#building).
+
 ### Examples
 ```
-gulp bundle --config dev/bundles/build-config-standard.js
+gulp build --config dev/bundles/build-config-standard.js
 ```
 
 ## gulp exec --task \<task\> [--repository \<repository name\>] [--include-root]
