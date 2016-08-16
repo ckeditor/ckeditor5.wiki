@@ -2,7 +2,7 @@ CKEditor [development environment](./Development-Environment) consists of multip
 
 There are three main workflows:
 
-1. Simple integration – building CKEditor bundle out of existing packages.
+1. Simple integration – compiling CKEditor out of existing packages.
 2. Advanced integration – creating a single or a couple CKEditor packages.
 3. Core development – developing multiple core packages at the same time.
 
@@ -85,7 +85,7 @@ For instance:
     +---ckeditor5-toolbar
 ```
 
-In this example both `ckeditor5-engine` and `ckeditor5-toolbar` are in the development mode. New commits can be made inside their corresponding repositories and at the same time these packages can be used in CKEditor 5 build process.
+In this example both `ckeditor5-engine` and `ckeditor5-toolbar` are in the development mode. New commits can be made inside their corresponding repositories and at the same time these packages can be used in CKEditor 5 compile process.
 
 ### Note (Workarounding NPM's Limitations)
 
@@ -200,7 +200,7 @@ Building consists of two steps:
 
 Compiling is performed without any configuration, although bundling requires some configuration that needs to be provided to the builder.
 
-### Bundling Configuration
+### Bundle Configuration
 To start you need a configuration file with specified editor and set of features which you want to include in the bundle. To do it you can:
 
 * Create your own configuration file:
