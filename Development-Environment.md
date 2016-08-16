@@ -80,6 +80,8 @@ You can also run the compiler in the watch mode, so it automatically executes ev
 gulp compile --watch
 ```
 
+See also: [`gulp compile`](https://github.com/ckeditor/ckeditor5/wiki/Development-Workflow#gulp-compile---formats---watch) task description.
+
 ## Running Tests
 
 In order to run tests you need to start the test server:
