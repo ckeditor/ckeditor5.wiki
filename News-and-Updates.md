@@ -1,3 +1,11 @@
+## August 11, 2016
+
+CKEditor 5 v0.2.0 was released. This is the second developer preview of the new CKEditor 5. This iteration included over 170 tickets closed and was focused mainly on some architecture changes and project cleanup.
+
+Read more in the [CKEditor 5 v0.2.0 release blog post](http://ckeditor.com/blog/Second-Developer-Preview-of-CKEditor-5-Available).
+
+Check the basic CKEditor 5 sample on the [GitHub.io page](https://ckeditor5.github.io/).
+
 ## July 14, 2016
 
 CKEditor 5 v0.1.0 was officially released. This is the first developer preview of the new CKEditor 5, and the first demo-able version.
