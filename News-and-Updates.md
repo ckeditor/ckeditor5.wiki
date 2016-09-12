@@ -1,3 +1,16 @@
+## September 12, 2016
+
+[CKEditor 5 v0.2.0](http://ckeditor.com/blog/Second-Developer-Preview-of-CKEditor-5-Available) has been released. This second developer preview has been focused on refactoring the code and general project cleanup (that is why this release contains over 170 closed tickets). We began working on iteration 3\. You can read more about its scope in [Planning: Iteration 3](https://github.com/ckeditor/ckeditor5-design/issues/157).
+
+The most important bits are:
+
+*   The first version of the [link feature](https://github.com/ckeditor/ckeditor5-link) has been released. It has been preceded by a research on UI/UX – you can check the [discussions](https://github.com/ckeditor/ckeditor5-link/issues).  
+
+    ![CKEditor 5 Link Feature Screenshot](https://raw.githubusercontent.com/ckeditor/ckeditor5-design/assets/0.2.0-link.jpg)
+*   The [list feature](https://github.com/ckeditor/ckeditor5-list) is under development. It triggered a [nontrivial discussion about lists representation in the data model](https://github.com/ckeditor/ckeditor5-list/issues/1). The outcome was positive and we are now implementing this feature.
+*   We started working on [compatibility with more browsers](https://github.com/ckeditor/ckeditor5/issues/201) (so far we tested the editor only in Chrome).
+*   We are constantly working on bringing documentation to life. We are about to merge a pull request with the initial version of [documentation builder](https://github.com/cksource/docs-builder/pull/6) – a tool which we will use to compile a website with all kinds of resources (samples, guides, API docs, etc.).
+
 ## August 11, 2016
 
 CKEditor 5 v0.2.0 was released. This is the second developer preview of the new CKEditor 5. This iteration included over 170 tickets closed and was focused mainly on some architecture changes and project cleanup.
