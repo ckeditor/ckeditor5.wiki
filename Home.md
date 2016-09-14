@@ -2,10 +2,6 @@ Welcome to the CKEditor 5 Development Wiki.
 
 Here you'll find information related to the development of CKEditor 5, targeted to the core development team, contributors and customizations developers.
 
-### [News and Updates](./News-and-Updates)
-
-The latest news about the status of the project.
-
 ### [Development Environment Setup](./Development-Environment)
 
 Basic setup of the development environment to start building and runnning tests.
