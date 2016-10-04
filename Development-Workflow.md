@@ -218,11 +218,14 @@ module.exports = {
     //
     // Note: file extension is appended automatically.
     editor: 'editor-classic/classic',
-    
+
     // Specify path where bundled editor will be saved.
     //
     // Note: This path is optional and should be relative to `config.BUNDLE_DIR`.
     path: '.',
+
+    // The output filename. The name shouldn't contain the extension.
+    fileName: 'ckeditor',
 
     // List of features.
     //
