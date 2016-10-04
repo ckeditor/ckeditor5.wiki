@@ -185,8 +185,8 @@ gulp update
 
 Alias: `gulp pull`.
 
-This task will update workspace to configuration stored in `package.json` in main CKEditor 5 repository. It operates on each package with `ckeditor5-` prefix. If package is already in the workspace, it will be checked out to desired branch and `git pull` will be called to download changes from remote repository. If package is not present in the workspace, it will be installed by using `gulp install` task. This task will also recreate symbolic links between packages (and remove unused ones).
-Additionally this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
+This task will update workspace to configuration stored in `package.json` in main CKEditor 5 repository. It operates on each package with `ckeditor5-` prefix. If the package is already in the workspace, it will be checked out to desired branch and `git pull` will be called to download changes from a remote repository. If the package is not present in the workspace, it will be installed by using `gulp install` task. This task will also recreate symbolic links between packages (and remove unused ones).
+Additionally, this task can call `npm update` in each package repository and the main CKEditor repository. This is optional since updating may take a lot of time in some cases:
 
 ```
 gulp update --npm-update
@@ -224,8 +224,8 @@ module.exports = {
     // Note: This path is optional and should be relative to `config.BUNDLE_DIR`.
     path: '.',
 
-    // The output filename. The name shouldn't contain the extension.
-    fileName: 'ckeditor',
+    // The output filename. Defaults to `ckeditor`.
+    fileName: 'ckeditor-classic-editor',
 
     // List of features.
     //
@@ -359,7 +359,7 @@ gulp init
 
 ### Task Description
 
-Updates workspace to current configuration stored in `ckeditor5/package.json`. Fetches all branches from each origin in every repository (main and dependency). Checks out packages present in the workspace to correct branches and pulls changes from the remote repositories. If package is not present in the workspace - installs it using `gulp install` task. Additionally  it can run `npm update` inside each dependency and main CKEditor 5 repository.
+Updates workspace to current configuration stored in `ckeditor5/package.json`. Fetches all branches from each origin in every repository (main and dependency). Checks out packages present in the workspace to correct branches and pulls changes from the remote repositories. If the package is not present in the workspace – installs it using `gulp install` task. Additionally, it can run `npm update` inside each dependency and main CKEditor 5 repository.
 
 ### Examples
 
@@ -454,7 +454,7 @@ gulp relink
 ### Task Steps
 
 1. Gets all dependencies from `ckedtior5/package.json` that starts with `ckeditor5-` prefix.
-1. Creates symbolic link in `ckeditor5/node_modules` for each dependency that is currently in the development mode (was cloned in the `workspace` directory).
+1. Creates a symbolic link in `ckeditor5/node_modules` for each dependency that is currently in the development mode (was cloned in the `workspace` directory).
 
 ## gulp lint
 
@@ -509,7 +509,7 @@ gulp test:dev:coverage
 
 ## gulp compile [--formats] [--watch]
 
-Takes code from multiple `ckeditor5-*` packages and moves it to the `build/modules`, creating proper directory structure. It is also able to convert ES6 module syntax to AMD or CommonJS. 
+Takes the code from multiple `ckeditor5-*` packages and moves it to the `build/modules`, creating proper directory structure. It is also able to convert ES6 module syntax to AMD or CommonJS. 
 
 See also: [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor).
 
