@@ -4,7 +4,11 @@ Here you'll find information related to the development of CKEditor 5, targeted 
 
 ### [Development Environment Setup](./Development-Environment)
 
-Basic setup of the development environment to start building and runnning tests.
+Basic setup of the development environment to start building and running tests.
+
+### [Testing Environment](./Testing-Environment)
+
+More details about the testing environment and useful workflows.
 
 ### [Development Workflow](./Development-Workflow)
 
