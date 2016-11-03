@@ -104,7 +104,7 @@ gulp tests:server -wc --files=core
 
 This command will use the compiled editor source and run the [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core) package's tests.
 
-**Note:** It's not possible to run all package tests at once because the size of the project (the number of test files and source modules) exceeds Webpack's capabilities (it runs out of memory).
+**Note:** It's not possible to run tests of all packages at once because the size of the project (the number of test files and source modules) exceeds Webpack's capabilities (it runs out of memory).
 
 ### Running Tests using `gulp test`
 
