@@ -7,7 +7,7 @@ There are three main workflows:
 3. Core development – developing multiple core packages at the same time.
 
 The first scenario is explained in the [Development Environment](./Development-Environment) guide.
-i
+
 The other two requires additional tools to simplify the job, because handling multiple NPM packages at the same time is cumbersome. This guide explains:
 
 1. How to [clone the CKEditor 5 repository](#cloning-ckeditor-5-repository).
@@ -16,29 +16,27 @@ The other two requires additional tools to simplify the job, because handling mu
 4. How to switch the [whole repository to the development mode](#using-all-ckeditor-5-packages-in-the-development-mode).
 5. How to [create a new package](#creating-a-new-package).
 6. How to [pull changes to all packages and update their dependencies](#updating-packages).
-7. How to [compile and bundle whole editor into two files](#building).
+7. How to [compile and bundle the whole editor into two files](#building).
 
 There's also a detailed list of [Gulp](http://gulpjs.com/) tasks useful during the development:
 
 1. [`gulp install --package <path|GitHub URL|name>`](#gulp-install---package-pathgithub-urlname)
-2. [`gulp init`](#gulp-init)
-3. [`gulp update [--npm-update]`](#gulp-update---npm-update)
-4. [`gulp status`](#gulp-status)
-5. [`gulp create-package`](#gulp-create-package)
-6. [`gulp relink`](#gulp-relink)
-7. [`gulp lint`](#gulp-lint)
-8. [`gulp lint-staged`](#gulp-lint-staged)
-9. [`gulp test:node`](#gulp-testnode)
-10. [`gulp test:dev`](#gulp-testdev)
-11. [`gulp compile [--formats] [--watch]`](#gulp-compile---formats---watch)
-12. [`gulp build --config <path>`](#gulp-build---config-path)
-13. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
-    13. [Available functions](#available-functions)
-        13. [`bump-year`](#bump-year)
-        13. [`git-commit --message <commit message>`](#git-commit---message-commit-message)
-        13. [`git-push`](#git-push)
-        13. [`remove-use-strict`](#remove-use-strict)
-        13. [`sh --cmd <command>`](#sh---cmd-command)
+1. [`gulp init`](#gulp-init)
+1. [`gulp update [--npm-update]`](#gulp-update---npm-update)
+1. [`gulp status`](#gulp-status)
+1. [`gulp create-package`](#gulp-create-package)
+1. [`gulp relink`](#gulp-relink)
+1. [`gulp lint`](#gulp-lint)
+1. [`gulp lint-staged`](#gulp-lint-staged)
+1. [`gulp test`](#gulp-test)
+1. [`gulp compile [--formats] [--watch]`](#gulp-compile---formats---watch)
+1. [`gulp build --config <path>`](#gulp-build---config-path)
+1. [`gulp exec --task <task> [--repository <repository name>] [--include-root]`](#gulp-exec---task-task---repository-repository-name---include-root)
+    1. [Available functions](#available-functions):
+        1. [`bump-year`](#bump-year)
+        1. [`git-commit --message <commit message>`](#git-commit---message-commit-message)
+        1. [`git-push`](#git-push)
+        1. [`sh --cmd <command>`](#sh---cmd-command)
 
 ## Cloning CKEditor 5 Repository
 
@@ -480,35 +478,21 @@ This task is present in each `ckedtor5-*` package. It executes [JSCS](http://jsc
 gulp lint-staged
 ```
 
-## gulp test:node
-
-### Task Description
-
-Runs CKEditor 5 tests under Node.js environment. It excludes UI and theme packages from testing. It can perform building process before testing when `:build` option is added or create code coverage report when `:coverage` option is used.
-
-### Examples
-
-```
-gulp test:node
-gulp test:node:build
-gulp test:node:coverage
-```
-
 ## gulp test
 
 ### Task Description
 
-Runs project automated tests. Read more about the [Testing Environment](./Testing-Environment).
+Runs automated tests. Read more about the [Testing Environment](./Testing-Environment).
 
 ### Examples
 
-Run [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core) tests in watch mode (`-w`) and with coverage (`-c`):
+Run [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core) tests in the watch mode (`-w`) and with coverage (`-c`):
 
 ```
 gulp test -wc --files=core
 ```
 
-Make a single run (see [Karma's options](http://karma-runner.github.io/1.0/config/configuration-file.html)) of [engine's view namespace](https://github.com/ckeditor/ckeditor5-engine/tree/master/tests/view) and the `bold*.js` tests in the [`ckeditor5-basic-styles`](https://github.com/ckeditor/ckeditor5-basic-styles) package:
+Make a single run (see [Karma's options](http://karma-runner.github.io/1.0/config/configuration-file.html)) of [engine's `view` namespace](https://github.com/ckeditor/ckeditor5-engine/tree/master/tests/view) and the `bold*.js` tests in the [`ckeditor5-basic-styles`](https://github.com/ckeditor/ckeditor5-basic-styles) package:
 
 ```
 gulp test -c --files=engine/view,basic-styles/bold*.js
