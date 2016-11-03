@@ -494,22 +494,29 @@ gulp test:node:build
 gulp test:node:coverage
 ```
 
-## gulp test:dev
+## gulp test
 
 ### Task Description
 
-Runs tests for development tools. It can also create code coverage report when `:coverage` option is used.
+Runs project automated tests. Read more about the [Testing Environment](./Testing-Environment).
 
 ### Examples
 
+Run [`ckeditor5-core`](https://github.com/ckeditor/ckeditor5-core) tests in watch mode (`-w`) and with coverage (`-c`):
+
 ```
-gulp test:dev
-gulp test:dev:coverage
+gulp test -wc --files=core
+```
+
+Make a single run (see [Karma's options](http://karma-runner.github.io/1.0/config/configuration-file.html)) of [engine's view namespace](https://github.com/ckeditor/ckeditor5-engine/tree/master/tests/view) and the `bold*.js` tests in the [`ckeditor5-basic-styles`](https://github.com/ckeditor/ckeditor5-basic-styles) package:
+
+```
+gulp test -c --files=engine/view,basic-styles/bold*.js
 ```
 
 ## gulp compile [--formats] [--watch]
 
-Takes the code from multiple `ckeditor5-*` packages and moves it to the `build/modules`, creating proper directory structure. It is also able to convert ES6 module syntax to AMD or CommonJS. 
+Takes the code from multiple `ckeditor5-*` packages and moves it to the `build/modules`, creating a proper directory structure. It is also able to convert ES6 module syntax to AMD or CommonJS. 
 
 See also: [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Development-Environment#compiling-ckeditor).
 
@@ -547,8 +554,9 @@ Compiles the code and bundles editor with selected features into two files. Outp
 See also: [Building](#building).
 
 ### Examples
+
 ```
-gulp build --config dev/bundles/build-config-standard.js
+gulp build --config ./dev/bundles/build-config-standard.js
 ```
 
 ## gulp exec --task \<task\> [--repository \<repository name\>] [--include-root]
@@ -623,14 +631,6 @@ Pushes repository changes to default remote.
 gulp exec --task git-push
 ```
 
-#### `remove-use-strict`
-
-Deletes `'use strict';` directive from source files.
-
-```
-gulp exec --task remove-use-strict
-```
-
 #### `sh --cmd <command>`
 
 Runs any command in packages' directories provided by `--cmd` parameter.
@@ -638,3 +638,5 @@ Runs any command in packages' directories provided by `--cmd` parameter.
 ```
 gulp exec --task sh --cmd "npm install"
 ```
+
+For some ideas on how to use this task see https://github.com/ckeditor/ckeditor5-dev-env/issues/21.
