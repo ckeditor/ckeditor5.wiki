@@ -117,7 +117,10 @@ gulp test -wc --files=core
 Is the equivalent of:
 
 ```
+# First terminal:
 gulp compile -w
+
+# Second terminal:
 gulp test:server -wc --files=core
 ```
 
