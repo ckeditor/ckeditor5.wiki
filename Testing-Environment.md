@@ -59,3 +59,16 @@ gulp test:server -c --files=engine && gulp test:server -c --files=core
 These tasks are useful when you may want to frequently change the configuration for the test runner. For instance, when working on a bug in the engine, you will want to first run just the small subset of tests for this specific bug. This is because engine has so many tests that re-running all of them on every change in any of the files will seriously load your CPU. Then, after you finished, or you simply want to check how your solution affects some other packages you will want to run their tests. 
 
 In such a case, it's best to keep `gulp compile -w` running and just switch between (even, concurrently) test servers.
+
+```
+# First terminal
+gulp compile -w
+
+# Second terminal
+gulp test:server -wc --files=engine/view
+
+# Third terminal
+gulp test:server -wc --files=typing
+```
+
+You can see this workflow in action on https://www.youtube.com/watch?v=bc54DwYahBI. (Note: the commands used on the screencast are a bit outdated.)
