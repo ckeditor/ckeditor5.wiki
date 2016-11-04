@@ -506,12 +506,14 @@ See also: [Compiling CKEditor](https://github.com/ckeditor/ckeditor5/wiki/Develo
 
 ### Examples
 
-By default it compiles CKEditor 5 to AMD module syntax and stores it in `build/modules/amd`:
+By default it compiles CKEditor 5 to ES6 modules (vel ESNext modules) syntax and stores it in `build/modules/esnext`:
+
 ```
 gulp compile
 ```
 
 Output module syntax can be specified by adding `--formats` option. Each format will be placed in separate directory under `build/modules`:
+
 ```
 gulp compile --formats amd
 gulp compile --formats cjs
