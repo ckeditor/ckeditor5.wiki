@@ -1,0 +1,163 @@
+The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which installs all project dependencies and various development-related resources such as:
+
+* the testing environment setup,
+* configuration for [mgit](https://www.npmjs.com/package/mgit2) (a multi-repo management tool) and [Lerna.js](https://github.com/lerna/lerna) (a multi-package managment tool),
+* translation management tools,
+* documentation generator,
+* and release tools.
+
+You can find all the official packages listed in [CKEditor 5 development repository's README](https://github.com/ckeditor/ckeditor5#packages).
+
+## Requirements
+
+In order to start developing CKEditor 5 you will require:
+
+* [Node.js](https://nodejs.org/en/) >= 6.0.0
+* npm >= 3.0.0 (comes together with Node.js)
+* [Git](https://git-scm.com/)
+
+## Setting up CKEditor development environment
+
+First, you need to install a couple of tools which you will be using later:
+
+* [gulp](http://gulpjs.com/) (a JavaScript task runner),
+* [mgit](https://www.npmjs.com/package/mgit2) (a multi-repo management tool),
+* [Lerna.js](https://github.com/lerna/lerna) (a multi-package managment tool).
+
+It is best to install them globally in your system for an easier use later on:
+
+```
+npm install -g gulp lerna mgit2
+```
+
+Note: You may need to use `sudo` on Linux and Mac OS X.
+
+Then clone the [main repository](https://github.com/ckeditor/ckeditor5) and install its dependencies:
+
+```
+git clone https://github.com/ckeditor/ckeditor5.git
+cd ckeditor5
+npm install
+```
+
+This may take a [while](https://github.com/npm/npm/issues/10380)...
+
+### Switching to development version of packages
+
+The above steps should install you all the packages from the [npm registry](http://npmjs.com/), which means that you will have the latest releases of all of them. They are available in `node_modules/@ckeditor/` (we are using [scoped packages](https://docs.npmjs.com/misc/scope), hence the unusual directory).
+
+In order to work with development versions of all the official packages, it is recommended to use mgit and Lerna. The first of them will clone all the packages' repositories and the latter will be able to symlink them, so they create a correct directory structure, understandable by Node.js compliant tools (like Webpack or Browserify).
+
+First, clone all the repositories:
+
+```
+mgit bootstrap
+```
+
+Expected result:
+
+```
+(master 340feac) p@m /workspace/ckeditor5> tree -L 1 packages/
+packages/
+├── ckeditor5-autoformat
+├── ckeditor5-basic-styles
+├── ckeditor5-clipboard
+...
+└── ckeditor5-utils
+```
+
+Finally, link them:
+
+```
+lerna bootstrap
+```
+
+Running Lerna may take a while because it installs all packages' dependencies. It will be improved soon thanks to [dependency hoisting](https://github.com/lerna/lerna/pull/507).
+
+Now, all the CKEditor packages (except dev tools) should be cross-symlinked:
+
+```
+(master 340feac) p@m /workspace/ckeditor5> ls -la node_modules/\@ckeditor/ckeditor5-utils/node_modules/\@ckeditor/
+total 16
+drwxr-xr-x    5 p  staff   170 31 Jan 10:37 .
+drwxr-xr-x  292 p  staff  9928 20 Jan 00:20 ..
+lrwxr-xr-x    1 p  staff    23 31 Jan 10:37 ckeditor5-core -> ../../../ckeditor5-core
+drwxr-xr-x    7 p  staff   238 20 Jan 00:20 ckeditor5-dev-lint
+lrwxr-xr-x    1 p  staff    25 31 Jan 10:37 ckeditor5-engine -> ../../../ckeditor5-engine
+```
+
+If everything worked correctly, you should be able to run some tests:
+
+```
+gulp test --files=core
+```
+
+### Fetching changes
+
+Whenever you want to update all packages to their latest versions call:
+
+```
+# To update ckeditor5 repository itself:
+git pull
+
+# To update pull changes to all the packages:
+mgit update
+```
+
+From time to time, if a list of dependencies in any of the packages changed, you will need to call Lerna again to symlink them:
+
+```
+lerna bootstrap
+```
+
+### Using mgit for custom packages
+
+If you are developing you custom packages or forked any of the official packages and want mgit to work with it, change the dependencies configuration in [`mgit.json`](https://github.com/ckeditor/ckeditor5/blob/master/mgit.json). Mgit is able to clone the package from any Git URL. Refer to [its documentation](https://github.com/cksource/mgit2) for more details.
+
+### Final word about mgit and Lerna
+
+Besides mentioned feature, mgit allows you to [execute shell commands](https://github.com/cksource/mgit2#exec) on all the packages (e.g. check their status). It has been developed by the [CKSource team](cksource.com) and we are relying on it heavily, hence you can expect more features and improvements to come. However, it is not CKEditor specific tool and should be suitable for any multi-repo project (though, it best fits JavaScript projects).
+
+Lerna is a tool used by many well-known projects such as [Babel.js](https://github.com/babel/babel). It has an amazing community and, relying on it ourselves, we hope that it will become a standard for managing multi-package projects.
+
+## Running tests
+
+In order to run tests you need to use the `test` and `test:manual` tasks.
+
+```
+gulp test --watch --coverage --sourcemap --files=engine
+```
+
+or, shorter:
+
+```
+gulp test -wcs --files=engine
+```
+
+This command will run the [`ckeditor5-engine`](https://github.com/ckeditor/ckeditor5-engine) package's tests.
+
+**Note:** It is not possible to run tests of all packages with code coverage at once because the size of the project (the number of test files and source modules) exceeds Webpack's capabilities (it runs out of memory).
+
+To create a server for manual tests use the `test:manual` task:
+
+```
+gulp test:manual
+```
+
+It accepts the `--sourcemap` (`-s`) option. Mind, that it watches for changes only in the JS files (see [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
+
+You can read more about the [Testing environment](./Testing-environment).
+
+## Generating documentation
+
+In order to generate the API docs run the `docs` task:
+
+```
+gulp docs
+```
+
+The documentation will be available in `build/docs/`. We are working on creating a better theme for JSDoc in order to make the documentation readable.
+
+## More
+
+For information on how to develop CKEditor 5 packages see [Development workflow](./Development-workflow).
