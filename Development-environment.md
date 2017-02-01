@@ -144,7 +144,7 @@ To create a server for manual tests use the `test:manual` task:
 gulp test:manual
 ```
 
-It accepts the `--sourcemap` (`-s`) option. Mind, that it watches for changes only in the JS files (see [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
+It accepts the `--sourcemap` (`-s`) option. Mind, that it watches for changes only in the JS files (see the [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
 
 You can read more about the [Testing environment](./Testing-environment).
 
