@@ -74,7 +74,7 @@ lerna bootstrap
 
 Running Lerna may take a while because it installs all packages' dependencies. It will be improved soon thanks to [dependency hoisting](https://github.com/lerna/lerna/pull/507).
 
-Now, all the CKEditor packages (except dev tools) should be cross-symlinked:
+Now, all the CKEditor packages (except the [dev tools](https://github.com/ckeditor/ckeditor5-dev)) should be cross-symlinked:
 
 ```
 (master 340feac) p@m /workspace/ckeditor5> ls -la node_modules/\@ckeditor/ckeditor5-utils/node_modules/\@ckeditor/
