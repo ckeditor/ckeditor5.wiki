@@ -125,7 +125,7 @@ Lerna is a tool used by many well-known projects such as [Babel.js](https://gith
 In order to run tests you need to use the `test` and `test:manual` tasks.
 
 ```
-gulp test --watch --coverage --sourcemap --files=engine
+gulp test --watch --coverage --source-map --files=engine
 ```
 
 or, shorter:
@@ -144,7 +144,7 @@ To create a server for manual tests use the `test:manual` task:
 gulp test:manual
 ```
 
-It accepts the `--sourcemap` (`-s`) option. Mind, that it watches for changes only in the JS files (see the [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
+It accepts the `--source-map` (`-s`) option. Mind, that it watches for changes only in the JS files (see the [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
 
 You can read more about the [Testing environment](./Testing-environment).
 
