@@ -1,3 +1,10 @@
+----------------------
+
+**WARNING:** This page is out of date. 
+
+----------------------
+
+
 CKEditor [development environment](./Development-Environment) consists of multiple NPM packages, usually kept in their own Git repositories. Enforced modularity provides a good ground for creating decoupled and extensible software, however, it requires additional tools to maintain the code.
 
 There are three main workflows:
