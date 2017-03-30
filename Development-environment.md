@@ -120,7 +120,7 @@ lerna bootstrap --scope=@ckeditor/ckeditor5-core
 
 If you are developing you custom packages or forked any of the official packages and want mgit to work with it, change the dependencies configuration in [`mgit.json`](https://github.com/ckeditor/ckeditor5/blob/master/mgit.json). Mgit is able to clone the package from any Git URL. Refer to [its documentation](https://github.com/cksource/mgit2) for more details.
 
-### Troubleshooting Lerna
+### Troubleshooting problems with Lerna
 
 Lerna does pretty complicated things on already complicated npm ecosystem. If you happen to run into some issues when calling `lerna bootstrap` here are some advices:
 
