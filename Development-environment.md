@@ -110,9 +110,23 @@ From time to time, if a list of dependencies in any of the packages changed, you
 lerna bootstrap
 ```
 
+You can also speed it up if you know which package has changed:
+
+```
+lerna bootstrap --scope=@ckeditor/ckeditor5-core
+```
+
 ### Using mgit for custom packages
 
 If you are developing you custom packages or forked any of the official packages and want mgit to work with it, change the dependencies configuration in [`mgit.json`](https://github.com/ckeditor/ckeditor5/blob/master/mgit.json). Mgit is able to clone the package from any Git URL. Refer to [its documentation](https://github.com/cksource/mgit2) for more details.
+
+### Troubleshooting Lerna
+
+Lerna does pretty complicated things on already complicated npm ecosystem. If you happen to run into some issues when calling `lerna bootstrap` here are some advices:
+
+* Look for `npm-debug.log` files in the main package and sub packages. They may point to some obvious issue like a typo in some `package.json`.
+* Often times, repeating `lerna bootstrap` may help.
+* If nothing else work, do `lerna clean && npm i && lerna bootstrap`. Mind that without `npm i` `lerna bootstrap` may fail with some meaningless errors (at least, it happened to us).
 
 ### Final word about mgit and Lerna
 
