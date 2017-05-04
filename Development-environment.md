@@ -213,4 +213,4 @@ Date:   Tue Apr 11 16:45:47 2017 +0000
 :100644 100644 611526d5c4beae7046b0a08ec36843cbbe642175 35acdd8ba971d8127dd462a9c8c1162a54f00d58 M	mgit.json
 ```
 
-Leads to https://github.com/ckeditor/ckeditor5-image/commit/02869eb which leads to https://github.com/ckeditor/ckeditor5-image/pull/95.
+Leads to [`ckeditor/ckeditor5-image@02869eb`](https://github.com/ckeditor/ckeditor5-image/commit/02869eb) which leads to [ckeditor/ckeditor5-image#95](https://github.com/ckeditor/ckeditor5-image/pull/95).
