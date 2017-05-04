@@ -126,7 +126,8 @@ Lerna does pretty complicated things on already complicated npm ecosystem. If yo
 
 * Look for `npm-debug.log` files in the main package and sub packages. They may point to some obvious issue like a typo in some `package.json`.
 * Often times, repeating `lerna bootstrap` may help.
-* If nothing else work, do `lerna clean && npm i && lerna bootstrap`. Mind that without `npm i` `lerna bootstrap` may fail with some meaningless errors (at least, it happened to us).
+* If nothing else work, do `lerna clean && npm i && lerna bootstrap`. Mind that without running `npm i` first, `lerna bootstrap` may fail with some meaningless errors (at least, it happened to us).
+* If that still didn't help, you might've run into [concurrency issues with `npm i`](https://github.com/lerna/lerna/issues/789). Workaround them by running `lerna boostrap --concurrency=1`.
 
 ### Final word about mgit and Lerna
 
@@ -164,13 +165,19 @@ You can read more about the [Testing environment](./Testing-environment).
 
 ## Generating documentation
 
-In order to generate the API docs run the `docs` task:
+In order to generate the documentation, you first need to install optional dependencies, such as our documentation generator [Umberto](https://www.npmjs.com/package/umberto). In order to do that run:
+
+```
+npm run install-optional-dependencies
+```
+
+And then you can run the `docs` task:
 
 ```
 gulp docs
 ```
 
-The documentation will be available in `build/docs/`. We are working on creating a better theme for JSDoc in order to make the documentation readable.
+The documentation will be available in `build/docs/`. 
 
 ## More
 
