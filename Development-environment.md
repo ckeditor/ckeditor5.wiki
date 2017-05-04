@@ -179,6 +179,22 @@ gulp docs
 
 The documentation will be available in `build/docs/`. 
 
-## More
+## Bisecting through a multi-repo
 
-For information on how to develop CKEditor 5 packages see [Development workflow](./Development-workflow).
+CKEditor 5 is a multi-repo project. It means that [`git bisect`](https://git-scm.com/docs/git-bisect) (which is super handy when tracking which commit introduced a bug) will not work out of the box. 
+
+Fortunately, every commit made to any of the `master` branches of all CEditor 5 sub packages will update this sub package's hash in `mgit.json` in the [`master-revisions`](https://github.com/ckeditor/ckeditor5/commits/master-revisions) branch.
+
+Thanks to that, `master-revisions` contains an ordered history of all changes which makes it possible to go back to any point in history:
+
+```
+# Make sure to update this branch.
+git co master-revisions
+git pull 
+
+# Check out 30 commits back.
+git co master-revisions~30
+
+# Check out sub packages to correct hashes.
+mgit update
+```
