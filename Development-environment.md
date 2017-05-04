@@ -198,3 +198,19 @@ git co master-revisions~30
 # Check out sub packages to correct hashes.
 mgit update
 ```
+
+Once you found the point in history which interests you, you can go straight to a commit in a sub package and PR. For example:
+
+```
+(detached:bisect/bad~1 cb2feef ?1) p@m /workspace/ckeditor5> git bisect good
+ab5b5494e5eba7beb4a3bac4ea9c5e6d59a610f5 is the first bad commit
+commit ab5b5494e5eba7beb4a3bac4ea9c5e6d59a610f5
+Author: Travis CI User <travis@example.org>
+Date:   Tue Apr 11 16:45:47 2017 +0000
+
+    Revision: https://github.com/ckeditor/ckeditor5-image/commit/02869eb4478a2f538006c128b30b9727617af665
+
+:100644 100644 611526d5c4beae7046b0a08ec36843cbbe642175 35acdd8ba971d8127dd462a9c8c1162a54f00d58 M	mgit.json
+```
+
+Leads to https://github.com/ckeditor/ckeditor5-image/commit/02869eb which leads to https://github.com/ckeditor/ckeditor5-image/pull/95.
