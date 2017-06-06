@@ -1,7 +1,7 @@
 The CKEditor 5 codebase is divided into multiple [npm](http://npmjs.com/) packages, each developed in a separate Git repository. The main package is [ckeditor5](https://github.com/ckeditor/ckeditor5) which installs all project dependencies and various development-related resources such as:
 
 * the testing environment setup,
-* configuration for [mgit](https://www.npmjs.com/package/mgit2) (a multi-repo management tool) and [Lerna.js](https://github.com/lerna/lerna) (a multi-package managment tool),
+* configuration for [mgit](https://www.npmjs.com/package/mgit2) (a multi-repo management tool) and [Lerna.js](https://github.com/lerna/lerna) (a multi-package management tool),
 * translation management tools,
 * documentation generator,
 * and release tools.
@@ -22,7 +22,7 @@ First, you need to install a couple of tools which you will be using later:
 
 * [gulp](http://gulpjs.com/) (a JavaScript task runner),
 * [mgit](https://www.npmjs.com/package/mgit2) (a multi-repo management tool),
-* [Lerna.js](https://github.com/lerna/lerna) (a multi-package managment tool).
+* [Lerna.js](https://github.com/lerna/lerna) (a multi-package management tool).
 
 It is best to install them globally in your system for an easier use later on:
 
@@ -30,7 +30,7 @@ It is best to install them globally in your system for an easier use later on:
 npm install -g gulp lerna mgit2
 ```
 
-Note: You may need to use `sudo` on Linux and Mac OS X.
+Note: You may need to use `sudo` on Linux and macOS.
 
 Then clone the [main repository](https://github.com/ckeditor/ckeditor5) and install its dependencies:
 
@@ -44,9 +44,9 @@ This may take a [while](https://github.com/npm/npm/issues/10380)...
 
 ### Switching to development version of packages
 
-The above steps should install you all the packages from the [npm registry](http://npmjs.com/), which means that you will have the latest releases of all of them. They are available in `node_modules/@ckeditor/` (we are using [scoped packages](https://docs.npmjs.com/misc/scope), hence the unusual directory).
+The above steps should install all the packages from the [npm registry](http://npmjs.com/), which means that you will have the latest releases of all of them. They are available in `node_modules/@ckeditor/` (we are using [scoped packages](https://docs.npmjs.com/misc/scope), hence the unusual directory).
 
-In order to work with development versions of all the official packages, it is recommended to use mgit and Lerna. The first of them will clone all the packages' repositories and the latter will be able to symlink them, so they create a correct directory structure, understandable by Node.js compliant tools (like Webpack or Browserify).
+In order to work with development versions of all the official packages, it is recommended to use mgit and Lerna. The former will clone all the package repositories and the latter will be able to symlink them, so they create a correct directory structure, understandable by Node.js-compliant tools (like Webpack or Browserify).
 
 First, clone all the repositories:
 
@@ -72,7 +72,7 @@ Finally, link them:
 lerna bootstrap
 ```
 
-Running Lerna may take a while because it installs all packages' dependencies. It will be improved soon thanks to [dependency hoisting](https://github.com/lerna/lerna/pull/507).
+Running Lerna may take a while because it installs all package dependencies. It will be improved soon thanks to [dependency hoisting](https://github.com/lerna/lerna/pull/507).
 
 Now, all the CKEditor packages (except the [dev tools](https://github.com/ckeditor/ckeditor5-dev)) should be cross-symlinked:
 
@@ -97,7 +97,7 @@ gulp test --files=core
 Whenever you want to update all packages to their latest versions call:
 
 ```
-# To update ckeditor5 repository itself:
+# To update the ckeditor5 repository itself:
 git pull
 
 # To update pull changes to all the packages:
@@ -118,20 +118,20 @@ lerna bootstrap --scope=@ckeditor/ckeditor5-core
 
 ### Using mgit for custom packages
 
-If you are developing you custom packages or forked any of the official packages and want mgit to work with it, change the dependencies configuration in [`mgit.json`](https://github.com/ckeditor/ckeditor5/blob/master/mgit.json). Mgit is able to clone the package from any Git URL. Refer to [its documentation](https://github.com/cksource/mgit2) for more details.
+If you are developing custom packages or forked any of the official packages and want mgit to work with it, change the dependencies configuration in [`mgit.json`](https://github.com/ckeditor/ckeditor5/blob/master/mgit.json). Note that mgit is able to clone the package from any Git URL. Refer to [its documentation](https://github.com/cksource/mgit2) for more details.
 
 ### Troubleshooting problems with Lerna
 
-Lerna does pretty complicated things on already complicated npm ecosystem. If you happen to run into some issues when calling `lerna bootstrap` here are some advices:
+Lerna does pretty complicated things on already complicated npm ecosystem. If you happen to run into some issues when calling `lerna bootstrap` here are some tips:
 
-* Look for `npm-debug.log` files in the main package and sub packages. They may point to some obvious issue like a typo in some `package.json`.
-* Often times, repeating `lerna bootstrap` may help.
-* If nothing else work, do `lerna clean && npm i && lerna bootstrap`. Mind that without running `npm i` first, `lerna bootstrap` may fail with some meaningless errors (at least, it happened to us).
-* If that still didn't help, you might've run into [concurrency issues with `npm i`](https://github.com/lerna/lerna/issues/789). Workaround them by running `lerna boostrap --concurrency=1`.
+* Look for `npm-debug.log` files in the main package and subpackages. They may point to some obvious issue like a typo in some `package.json`.
+* Sometimes repeating `lerna bootstrap` may help.
+* If nothing else works, do `lerna clean && npm i && lerna bootstrap`. Mind that without running `npm i` first, `lerna bootstrap` may fail with some meaningless errors (at least it happened to us).
+* If that still did not help, you might have run into [concurrency issues with `npm i`](https://github.com/lerna/lerna/issues/789). Workaround them by running `lerna boostrap --concurrency=1`.
 
 ### Final word about mgit and Lerna
 
-Besides mentioned feature, mgit allows you to [execute shell commands](https://github.com/cksource/mgit2#exec) on all the packages (e.g. check their status). It has been developed by the [CKSource team](cksource.com) and we are relying on it heavily, hence you can expect more features and improvements to come. However, it is not CKEditor specific tool and should be suitable for any multi-repo project (though, it best fits JavaScript projects).
+Besides the already mentioned features, mgit allows you to [execute shell commands](https://github.com/cksource/mgit2#exec) on all the packages (e.g. check their status). It has been developed by the [CKSource team](cksource.com) and we are relying on it heavily, hence you can expect more features and improvements to come. However, it is not a CKEditor-specific tool and should be suitable for any multi-repo project (though it best fits JavaScript projects).
 
 Lerna is a tool used by many well-known projects such as [Babel.js](https://github.com/babel/babel). It has an amazing community and, relying on it ourselves, we hope that it will become a standard for managing multi-package projects.
 
@@ -159,7 +159,7 @@ To create a server for manual tests use the `test:manual` task:
 gulp test:manual
 ```
 
-It accepts the `--source-map` (`-s`) option. Mind, that it watches for changes only in the JS files (see the [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
+It accepts the `--source-map` (`-s`) option. Note that it watches for changes only in the JavaScript files (see the [bug](https://github.com/ckeditor/ckeditor5-dev/issues/52)).
 
 You can read more about the [Testing environment](./Testing-environment).
 
@@ -171,7 +171,7 @@ In order to generate the documentation, you first need to install optional depen
 npm run install-optional-dependencies
 ```
 
-And then you can run the `docs` task:
+Then you can run the `docs` task:
 
 ```
 gulp docs
@@ -183,7 +183,7 @@ The documentation will be available in `build/docs/`.
 
 CKEditor 5 is a multi-repo project. It means that [`git bisect`](https://git-scm.com/docs/git-bisect) (which is super handy when tracking which commit introduced a bug) will not work out of the box. 
 
-Fortunately, every commit made to any of the `master` branches of all CEditor 5 sub packages will update this sub package's hash in `mgit.json` in the [`master-revisions`](https://github.com/ckeditor/ckeditor5/commits/master-revisions) branch.
+Fortunately, every commit made to any of the `master` branches of all CKEditor 5 subpackages will update this subpackage's hash in `mgit.json` in the [`master-revisions`](https://github.com/ckeditor/ckeditor5/commits/master-revisions) branch.
 
 Thanks to that, `master-revisions` contains an ordered history of all changes which makes it possible to go back to any point in history:
 
@@ -195,11 +195,11 @@ git pull
 # Check out 30 commits back.
 git co master-revisions~30
 
-# Check out sub packages to correct hashes.
+# Check out subpackages to correct hashes.
 mgit update
 ```
 
-Once you found the point in history which interests you, you can go straight to a commit in a sub package and PR. For example:
+Once you found the point in history which interests you, you can go straight to a commit in a subpackage and PR. For example:
 
 ```
 (detached:bisect/bad~1 cb2feef ?1) p@m /workspace/ckeditor5> git bisect good
