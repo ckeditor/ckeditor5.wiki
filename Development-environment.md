@@ -177,7 +177,12 @@ Then you can run the `docs` task:
 gulp docs
 ```
 
-The documentation will be available in `build/docs/`. 
+The documentation will be available in `build/docs/`.
+
+This task accepts two arguments which can speed up the process:
+
+* `--skip-api` – skips building API docs (which takes majority of the total time),
+* `--skip-snippets` – skips building live snippets.
 
 ## Bisecting through a multi-repo
 
