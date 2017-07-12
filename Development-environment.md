@@ -127,7 +127,6 @@ Lerna does pretty complicated things on already complicated npm ecosystem. If yo
 * Look for `npm-debug.log` files in the main package and subpackages. They may point to some obvious issue like a typo in some `package.json`.
 * Sometimes repeating `lerna bootstrap` may help.
 * If nothing else works, do `lerna clean && npm i && lerna bootstrap`. Mind that without running `npm i` first, `lerna bootstrap` may fail with some meaningless errors (at least it happened to us).
-* If that still did not help, you might have run into [concurrency issues with `npm i`](https://github.com/lerna/lerna/issues/789). Workaround them by running `lerna boostrap --concurrency=1`.
 
 ### Final word about mgit and Lerna
 
