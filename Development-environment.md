@@ -180,8 +180,8 @@ The documentation will be available in `build/docs/`.
 
 This task accepts two arguments which can speed up the process:
 
-* `--skip-api` – skips building API docs (which takes majority of the total time),
-* `--skip-snippets` – skips building live snippets.
+* `--skip-api` &ndash; skips building API docs (which takes the majority of the total time),
+* `--skip-snippets` &ndash; skips building live snippets.
 
 ## Bisecting through a multi-repo
 
