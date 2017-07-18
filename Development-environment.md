@@ -218,3 +218,17 @@ Date:   Tue Apr 11 16:45:47 2017 +0000
 ```
 
 Leads to [`ckeditor/ckeditor5-image@02869eb`](https://github.com/ckeditor/ckeditor5-image/commit/02869eb) which leads to [ckeditor/ckeditor5-image#95](https://github.com/ckeditor/ckeditor5-image/pull/95).
+
+## Additional information for contributors
+
+### SVG icons
+
+By default, CKEditor 5 supports SVG icons found in the `ckeditor5-*/theme/icons` folders. Unfortunately, most of the SVG editing software produces the output with comments, obsolete tags, and complex paths, which bloat the DOM and make the builds heavy for no good reason. 
+
+To remove the excess of data and prevent [certain issues](https://github.com/ckeditor/ckeditor5-ui/issues/245), **all the new icons should be optimized before joining the code base**. The right utility to do this is Node–based [SVGO](https://github.com/svg/svgo) and the usage is as simple as:
+```
+npm install -g svgo
+cd ckeditor5-package-name/theme/icons
+svgo --enable removeTitle -i .
+```
+SVGO reduces the icon size up to 70%, depending on the software used to create it and the general complexity of the image.
