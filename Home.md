@@ -10,6 +10,10 @@ Basic setup of the development environment to start building and running tests.
 
 More details about the testing environment.
 
+### [Support](./Support)
+
+Support channels.
+
 ### [News and updates](https://github.com/ckeditor/ckeditor5-design/labels/announcement) (External)
 
 Release notes, iteration and roadmap planning, etc.
