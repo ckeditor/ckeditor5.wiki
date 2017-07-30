@@ -1,0 +1,39 @@
+## Documentation
+
+Stay tuned...
+
+*(In the meantime you can check the [Development environment guide](https://github.com/ckeditor/ckeditor5/wiki/Development-environment) and the [nightly builds of CKEditor 5 documentation](https://ckeditor5.github.io/docs/nightly/ckeditor5/latest/api/index.html). Please do mind that this is a work in progress.)*
+
+## GitHub
+
+You can report issues and feature requests on [GitHub](https://github.com/ckeditor/ckeditor5). This is also a good place to discuss architecture decisions and things which are not yet covered by the documentation.
+
+[Each CKEditor 5 repository](https://github.com/ckeditor?utf8=%E2%9C%93&q=ckeditor5&type=&language=) handles its issues independently. Unless you're sure where your ticket belongs, it's best to report it in the [main repository](https://github.com/ckeditor/ckeditor5).
+
+## Stack Overflow
+
+[Stack Overflow](https://stackoverflow.com) is the best place for developers to share their problems and solutions.
+
+Make sure to tag your questions with ["ckeditor"](https://stackoverflow.com/questions/tagged/ckeditor) and ["ckeditor5"](https://stackoverflow.com/questions/tagged/ckeditor5) to reach the widest audience.
+
+## Gitter
+
+[CKEditor 5's Gitter channel](https://gitter.im/ckeditor/ckeditor5) is the place where you can discuss all matters which don't fit GitHub and Stack Oveflow.
+
+Gitter is convenient for asking quick questions, however, it's not the best place for more complex topics which might interest other developers (Gitter logs are indexed via Google but rather poorly). Therefore, try to avoid lenghty discussions on topics which would make sense to be reported either on GitHub or Stack Overflow.
+
+Dos:
+
+* Is it a known bug that "..."?
+* Do you plan to tag the new release this week?
+* I can't find XYZ's documentation. Is it available somewhere?
+* I'm in Warsaw. Anyone for a coffee?
+
+Don'ts:
+
+* How to extend the selection to the end of block?
+* Could you implement support for XYZ?
+* I can't make X and Y work together in my app. I developed this plugin and...
+* The editor crashes if I press enter. Please help.
+
+And most importantly, be kind to everyone.
