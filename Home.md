@@ -12,7 +12,7 @@ More details about the testing environment.
 
 ### [Support](./Support)
 
-Support channels.
+How to get help.
 
 ### [News and updates](https://github.com/ckeditor/ckeditor5-design/labels/announcement) (External)
 
