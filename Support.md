@@ -22,14 +22,14 @@ Make sure to tag your questions with ["ckeditor"](https://stackoverflow.com/ques
 
 Gitter is convenient for asking quick questions, however, it is not the best place for more complex topics which might interest other developers (Gitter logs are indexed via Google but rather poorly). Therefore, try to avoid lengthy discussions on topics which would make sense to be reported either on GitHub or Stack Overflow.
 
-Dos:
+DOs:
 
 * Is it a known bug that "..."?
 * Do you plan to tag the new release this week?
 * I can't find XYZ's documentation. Is it available somewhere?
 * I'm in Warsaw. Anyone for a coffee?
 
-Don'ts:
+DON'Ts:
 
 * How to extend the selection to the end of block?
 * Could you implement support for XYZ?
