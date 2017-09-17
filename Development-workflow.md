@@ -1,1 +1,0 @@
-This guide was moved to [Development environment](./Development-environment).
