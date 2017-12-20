@@ -1,1 +1,0 @@
-This guide is now available in the [CKEditor 5 documentation](https://ckeditor5.github.io/docs/nightly/ckeditor5/latest/index.html) website – [Development environment](https://ckeditor5.github.io/docs/nightly/ckeditor5/latest/framework/guides/contributing/development-environment.html).
