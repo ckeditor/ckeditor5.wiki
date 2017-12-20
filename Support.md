@@ -1,1 +1,0 @@
-This guide is now available in the [CKEditor 5 documentation](https://ckeditor5.github.io/docs/nightly/ckeditor5/latest/index.html) website – [Support](https://ckeditor5.github.io/docs/nightly/ckeditor5/latest/framework/guides/support.html).
