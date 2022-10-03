@@ -6,7 +6,7 @@
 <dd>Learn how to work with CKEditor 5 Framework, customize it, create your own plugins and custom editors, change the UI or even bring your own UI to the editor.</dd>
 
 <dt><a href="https://docs.ckeditor.com/ckeditor5/latest/examples/index.html">CKEditor 5 Examples</a></dt>
-<dd>Try out all CKEditor 5 Builds. See some of the possible customizations of CKEditor.</dd>
+<dd>Try out all CKEditor 5 predefined builds. See some of the possible customizations of CKEditor and advanced setups, too.</dd>
 
 <dt><a href="https://docs.ckeditor.com/ckeditor5/latest/features/index.html">CKEditor 5 Features</a></dt>
 <dd>Learn about selected features included in CKEditor 5 Builds.</dd>
