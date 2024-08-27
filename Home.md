@@ -1,5 +1,5 @@
 <dl>
-<dt><a href="https://ckeditor.com/docs/ckeditor5/latest/installation/index.html">CKEditor 5 Getting Started documentation</a></dt>
+<dt><a href="https://ckeditor.com/docs/ckeditor5/latest/getting-started/index.html">CKEditor 5 Getting Started documentation</a></dt>
 <dd>Learn how to install, integrate and configure CKEditor 5. More complex aspects, like creating custom builds, are explained here, too.</dd>
 
 <dt><a href="https://ckeditor.com/docs/ckeditor5/latest/framework/index.html">CKEditor 5 Framework documentation</a></dt>
